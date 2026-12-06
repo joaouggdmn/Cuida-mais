@@ -1,11 +1,13 @@
 // Cuidadores fictícios da área logada, só para testes visuais até a API existir.
 // `availability` usa o dia da semana (0 = domingo) para sempre haver horários nos próximos dias.
 // `color` guarda as classes Tailwind do avatar com as iniciais.
+// `role` é como o profissional se apresenta; `profession` é a categoria fixa usada no filtro da agenda.
 export const CAREGIVERS = [
   {
     id: 'maria',
     name: 'Maria Silva',
     role: 'Cuidadora de idosos',
+    profession: 'Cuidador de idosos',
     city: 'Criciúma',
     rating: '4,9',
     reviews: 42,
@@ -25,6 +27,7 @@ export const CAREGIVERS = [
     id: 'joao',
     name: 'João Fernandes',
     role: 'Técnico em enfermagem',
+    profession: 'Técnico em enfermagem',
     city: 'Içara',
     rating: '4,8',
     reviews: 31,
@@ -43,6 +46,7 @@ export const CAREGIVERS = [
     id: 'ana',
     name: 'Ana Costa',
     role: 'Especialista em geriatria',
+    profession: 'Enfermeiro',
     city: 'Criciúma',
     rating: '5,0',
     reviews: 18,
@@ -60,6 +64,7 @@ export const CAREGIVERS = [
     id: 'lucia',
     name: 'Lúcia Martins',
     role: 'Acompanhante de idosos',
+    profession: 'Acompanhante de idosos',
     city: 'Nova Veneza',
     rating: '4,7',
     reviews: 26,
@@ -78,6 +83,7 @@ export const CAREGIVERS = [
     id: 'carlos',
     name: 'Carlos Souza',
     role: 'Cuidador de idosos',
+    profession: 'Cuidador de idosos',
     city: 'Siderópolis',
     rating: '4,8',
     reviews: 22,
@@ -96,6 +102,7 @@ export const CAREGIVERS = [
     id: 'beatriz',
     name: 'Beatriz Rocha',
     role: 'Fisioterapeuta',
+    profession: 'Fisioterapeuta',
     city: 'Içara',
     rating: '4,9',
     reviews: 37,
@@ -112,6 +119,10 @@ export const CAREGIVERS = [
 ]
 
 export const CAREGIVER_CITIES = [...new Set(CAREGIVERS.map(({ city }) => city))].sort()
+
+export const CAREGIVER_PROFESSIONS = [...new Set(CAREGIVERS.map(({ profession }) => profession))].sort((a, b) =>
+  a.localeCompare(b, 'pt-BR'),
+)
 
 export function getCaregiver(id) {
   return CAREGIVERS.find((caregiver) => caregiver.id === id) ?? null

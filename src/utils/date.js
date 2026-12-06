@@ -3,6 +3,7 @@ const dayMonthFormat = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month:
 const shortMonthFormat = new Intl.DateTimeFormat('pt-BR', { month: 'short' })
 const longDateFormat = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
 const monthYearFormat = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' })
+const monthFormat = new Intl.DateTimeFormat('pt-BR', { month: 'long' })
 const timeFormat = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' })
 
 const stripDot = (text) => text.replace('.', '')
@@ -58,6 +59,16 @@ export function formatLongDate(date) {
 /** "setembro de 2026" */
 export function formatMonthYear(date) {
   return monthYearFormat.format(date)
+}
+
+/** "Dezembro de 2026", "Novembro – dezembro de 2026" ou "Dezembro de 2026 – janeiro de 2027". */
+export function formatMonthRange(start, end) {
+  const sameYear = start.getFullYear() === end.getFullYear()
+  let text
+  if (sameYear && start.getMonth() === end.getMonth()) text = formatMonthYear(start)
+  else if (sameYear) text = `${monthFormat.format(start)} – ${formatMonthYear(end)}`
+  else text = `${formatMonthYear(start)} – ${formatMonthYear(end)}`
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
 /** "Hoje", "Amanhã" ou "qua, 1 de out". */
