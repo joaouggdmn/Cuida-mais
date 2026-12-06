@@ -1,6 +1,6 @@
 import { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '@/features/auth/hooks/useAuth'
-import { CAREGIVER_AUTO_REPLIES } from '@/features/chat/mockConversations'
+import { CAREGIVER_AUTO_REPLIES } from '@/features/chat/autoReplies'
 import { loadConversations, saveConversations } from '@/features/chat/services/chatStorage'
 
 export const ChatContext = createContext(null)

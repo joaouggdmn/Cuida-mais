@@ -5,6 +5,8 @@ const longDateFormat = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 
 const monthYearFormat = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' })
 const monthFormat = new Intl.DateTimeFormat('pt-BR', { month: 'long' })
 const timeFormat = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' })
+const fullDateFormat = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
+const shortDateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
 
 const stripDot = (text) => text.replace('.', '')
 
@@ -98,4 +100,21 @@ export function isPastTime(date, time) {
   const [hours, minutes] = time.split(':').map(Number)
   const moment = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hours, minutes)
   return moment <= new Date()
+}
+
+/** "6 de dezembro de 2026" */
+export function formatFullDate(date) {
+  return fullDateFormat.format(date)
+}
+
+/** "06/12/2026" */
+export function formatShortDate(date) {
+  return shortDateFormat.format(date)
+}
+
+/** A mesma data, `amount` meses depois. */
+export function addMonths(date, amount) {
+  const next = new Date(date)
+  next.setMonth(next.getMonth() + amount)
+  return next
 }

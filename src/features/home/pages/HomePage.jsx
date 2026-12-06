@@ -1,5 +1,6 @@
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import { useBookings } from '@/features/scheduling/hooks/useBookings'
+import { useSubscription } from '@/features/subscription/hooks/useSubscription'
 import { formatLongDate } from '@/utils/date'
 import { getFirstName } from '@/utils/name'
 import { AvailableTodayCard } from '../components/AvailableTodayCard'
@@ -20,6 +21,7 @@ export function HomePage() {
 function CareSeekerHome() {
   const { user } = useAuth()
   const { bookings, upcoming } = useBookings()
+  const { hasActivePlan } = useSubscription()
   const greeting = HOME_GREETING[user.role] ?? HOME_GREETING.family
 
   return (
@@ -35,7 +37,7 @@ function CareSeekerHome() {
       </header>
 
       <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <NextBookingCard bookings={upcoming} />
+        <NextBookingCard bookings={upcoming} canChat={hasActivePlan} />
         <RecentMessagesCard />
         <div className="lg:col-span-2">
           <AvailableTodayCard bookings={bookings} />

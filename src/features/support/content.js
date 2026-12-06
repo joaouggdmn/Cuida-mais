@@ -9,12 +9,12 @@ export const SUPPORT_FAQ = [
   {
     question: 'Como agendo um atendimento?',
     answer:
-      'Abra a Agenda, escolha o dia e toque em um dos horários livres do cuidador que preferir. Depois é só confirmar. O atendimento aparece em "Meus agendamentos" e na tela de início.',
+      'Abra a Agenda, escolha o dia e toque em um dos horários livres do cuidador que preferir. Depois é só confirmar. Para agendar, você precisa de um plano ativo. O atendimento aparece em "Meus agendamentos" e na tela de início.',
   },
   {
     question: 'Posso conversar com o cuidador antes de agendar?',
     answer:
-      'Pode, sim. Toque em "Conversar" no cartão do cuidador, na Agenda, ou abra o Chat. Assim vocês combinam os detalhes do cuidado com calma.',
+      'O chat com o cuidador é liberado depois do agendamento, para vocês combinarem os detalhes do cuidado. Antes disso, você pode ver o perfil, a cidade, as avaliações e os horários livres de cada cuidador na Agenda.',
   },
   {
     question: 'Como cancelo um agendamento?',
@@ -29,7 +29,12 @@ export const SUPPORT_FAQ = [
   {
     question: 'Preciso ter um plano para usar a plataforma?',
     answer:
-      'Você pode conhecer os cuidadores e conversar com eles sem plano. Os planos vão do suporte básico à assistência 24 horas, e os valores variam conforme as necessidades do idoso; veja as opções na página Planos.',
+      'Para agendar atendimentos e conversar com os cuidadores, sim. Sem plano, você pode criar a conta e ver os cuidadores e os horários livres. Os planos vão do suporte básico à assistência 24 horas, e os valores variam conforme as necessidades do idoso; veja as opções na página Planos.',
+  },
+  {
+    question: 'Como pago o plano?',
+    answer:
+      'Na página Planos, toque em "Assinar" e escolha PIX, cartão de crédito, cartão de débito ou boleto. O plano é liberado assim que o pagamento é aprovado. Para trocar ou cancelar, abra a página Conta.',
   },
   {
     question: 'E se eu precisar de ajuda urgente?',

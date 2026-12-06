@@ -9,7 +9,8 @@ const lightButton =
 const outlineButton =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-5 font-extrabold text-white transition hover:bg-white/10'
 
-export function NextBookingCard({ bookings }) {
+/** `canChat`: mostra "Conversar" com o cuidador do próximo atendimento (só com plano ativo). */
+export function NextBookingCard({ bookings, canChat = false }) {
   const [next, ...others] = bookings
   const caregiver = next && getCaregiver(next.caregiverId)
 
@@ -37,10 +38,12 @@ export function NextBookingCard({ bookings }) {
             </p>
           )}
           <div className="mt-auto flex flex-col gap-3 pt-7 sm:flex-row">
-            <Link to={`/chat/${caregiver.id}`} className={lightButton}>
-              <LuMessageCircle size={18} aria-hidden="true" />
-              Conversar
-            </Link>
+            {canChat && (
+              <Link to={`/chat/${caregiver.id}`} className={lightButton}>
+                <LuMessageCircle size={18} aria-hidden="true" />
+                Conversar
+              </Link>
+            )}
             <Link to="/agenda" className={outlineButton}>
               Ver agenda
               <LuArrowRight size={18} aria-hidden="true" />

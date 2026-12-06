@@ -28,7 +28,7 @@ export function CaregiverChat() {
             </span>
             <div>
               <p className="section-kicker">CHAT COM O CUIDADOR</p>
-              <h3 className="font-display mt-2 text-2xl font-semibold">Converse antes de agendar.</h3>
+              <h3 className="font-display mt-2 text-2xl font-semibold">Converse depois de agendar.</h3>
             </div>
           </div>
           <p className="mt-5 text-sm leading-relaxed text-[#d7e7f5]">

@@ -49,8 +49,8 @@ A plataforma tem três pontas:
 | Cadastro e login com três perfis (dados locais) | ✅ Feita |
 | Rotas protegidas por tipo de usuário | ✅ Feita |
 | Agenda: ver cuidadores livres, agendar e cancelar | ✅ Feita (dados simulados) |
-| Chat com o cuidador | ✅ Feita (conversas simuladas, resposta automática) |
-| Planos de assinatura | 🟡 Tela pronta, valores provisórios |
+| Chat com o cuidador | ✅ Feita (liberado após o agendamento, resposta automática) |
+| Planos de assinatura | ✅ Assinatura com pagamento **simulado** (PIX, cartão, boleto); valores provisórios |
 | Área do cuidador (agenda, aceitar/recusar solicitações) | 🟡 Área provisória |
 | Pedir ajuda rápida (SOS) | ⏳ Planejada |
 | API REST em Spring Boot + PostgreSQL | ⏳ Próxima etapa |
@@ -83,8 +83,8 @@ A plataforma tem três pontas:
 3. Escolhe a cidade e a data do atendimento.
 4. Vê os cuidadores disponíveis, com avaliação e horários.
 5. Agenda o atendimento; ele aparece em "Meus agendamentos".
-6. O chat fica disponível para alinhar detalhes.
-7. *(Futuro)* o acesso ao serviço passa a depender de uma assinatura ativa.
+6. O chat com aquele cuidador fica disponível para alinhar detalhes.
+7. Agendar e conversar dependem de uma assinatura ativa. Sem plano, a pessoa vê a agenda; ao tocar num horário, escolhe um plano, paga (simulação) e volta para confirmar o mesmo horário.
 
 ## Landing pública (institucional)
 
@@ -111,11 +111,12 @@ Enquanto a API não está pronta, cadastro e login guardam os dados no `localSto
 | `/inicio` | só logado | Próximo atendimento, disponíveis hoje, mensagens, planos e suporte |
 | `/agenda` | idoso e familiar | Cuidadores livres nos próximos 7 dias; agendar e cancelar |
 | `/chat`, `/chat/:caregiverId` | idoso e familiar | Conversas com os cuidadores |
-| `/planos` | idoso e familiar | Os 3 planos (valores provisórios) |
+| `/planos` | idoso e familiar | Os planos (valores provisórios) |
+| `/planos/:planId/assinar` | idoso e familiar | Checkout com pagamento simulado (PIX, crédito, débito, boleto) |
 | `/suporte` | só logado | Perguntas frequentes, telefone e WhatsApp |
 | `/conta` | só logado | Dados da conta e botão de sair |
 
-A área logada usa o `AppLayout`: barra lateral fixa no desktop e barra inferior no celular. Cuidadores, conversas e horários são **mockados** (`src/mocks/caregivers.js`, `features/chat/mockConversations.js`).
+A área logada usa o `AppLayout`: barra lateral fixa no desktop e barra inferior no celular. Cuidadores, conversas e horários são **mockados** (`src/mocks/caregivers.js`, `features/chat/autoReplies.js`). A assinatura fica em `cuida:subscription:<id do usuário>` e o pagamento é simulado em `features/subscription/payment/` (só a bandeira e os 4 últimos dígitos do cartão são guardados). O bloqueio por plano é só no front: a API vai precisar validar a mesma regra.
 
 Toda a lógica de autenticação fica isolada em `features/auth` (serviço em `services/authStorage.js`, estado global em `contexts/AuthContext.jsx`, acesso pelo hook `useAuth`), para facilitar a troca pela API. O hash no navegador serve apenas para não deixar senhas legíveis no `localStorage`; a segurança de verdade virá com o back-end.
 
@@ -165,13 +166,13 @@ Cuida-mais/
 │   │   ├── home/                  # HomePage (/inicio)
 │   │   ├── scheduling/            # AgendaPage, horários livres, confirmação, meus agendamentos
 │   │   ├── chat/                  # lista de conversas e conversa aberta
-│   │   ├── subscription/          # PlansPage + plans.js (planos provisórios)
+│   │   ├── subscription/          # planos, checkout e pagamento simulado
 │   │   ├── support/               # perguntas frequentes e contatos
 │   │   ├── account/               # dados da conta, sair
 │   │   ├── caregivers/            # CaregiverAvatar (futuro: perfil e avaliações)
 │   │   ├── caregiver-agenda/      # (futuro) solicitações, aceitar/recusar, disponibilidade
 │   │   └── emergency/             # (futuro) "Pedir ajuda rápida" (SOS)
-│   ├── contexts/                  # AuthContext, ChatContext
+│   ├── contexts/                  # AuthContext, ChatContext, SubscriptionContext
 │   ├── hooks/                     # hooks globais reutilizáveis
 │   ├── layouts/                   # MarketingLayout, AuthLayout, AppLayout
 │   ├── lib/storage/               # wrapper sobre localStorage (até a API ficar pronta)
@@ -204,7 +205,7 @@ Cuida-mais/
 - [ ] Fluxo de emergência/SOS.
 - [ ] Avaliação de cuidadores após o atendimento.
 - [ ] Notificações (agendamento, solicitação aceita ou recusada).
-- [ ] Definir o modelo de negócio e os planos; pagamentos com Stripe.
+- [ ] Definir o modelo de negócio e os planos; trocar o pagamento simulado por um gateway real (ex.: Mercado Pago).
 
 ## Como rodar
 

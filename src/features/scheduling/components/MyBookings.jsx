@@ -5,7 +5,8 @@ import { CaregiverAvatar } from '@/features/caregivers/components/CaregiverAvata
 import { getCaregiver } from '@/mocks/caregivers'
 import { formatRelativeDay, fromISODate } from '@/utils/date'
 
-export function MyBookings({ bookings, onCancel }) {
+/** `canChat`: mostra "Conversar" em cada agendamento (só com plano ativo). */
+export function MyBookings({ bookings, canChat = false, onCancel }) {
   return (
     <Card aria-labelledby="meus-agendamentos">
       <p className="section-kicker">SEUS CUIDADOS</p>
@@ -36,13 +37,15 @@ export function MyBookings({ bookings, onCancel }) {
                   </div>
                 </div>
                 <div className="mt-3 flex gap-2">
-                  <Link
-                    to={`/chat/${caregiver.id}`}
-                    className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-full border bg-white px-3 text-sm font-extrabold text-[#1f5e8d] transition hover:bg-[#e5f3ff]"
-                  >
-                    <LuMessageCircle size={15} aria-hidden="true" />
-                    Conversar
-                  </Link>
+                  {canChat && (
+                    <Link
+                      to={`/chat/${caregiver.id}`}
+                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-full border bg-white px-3 text-sm font-extrabold text-[#1f5e8d] transition hover:bg-[#e5f3ff]"
+                    >
+                      <LuMessageCircle size={15} aria-hidden="true" />
+                      Conversar
+                    </Link>
+                  )}
                   <button
                     type="button"
                     onClick={() => onCancel(booking)}

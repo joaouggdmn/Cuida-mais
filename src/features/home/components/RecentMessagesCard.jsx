@@ -30,7 +30,7 @@ export function RecentMessagesCard() {
       </div>
 
       {recent.length === 0 ? (
-        <p className="mt-5 text-[#5b748b]">Nenhuma conversa ainda.</p>
+        <p className="mt-5 text-[#5b748b]">As conversas aparecem aqui depois do seu primeiro agendamento.</p>
       ) : (
         <ul className="-mx-3 mt-4 space-y-1">
           {recent.map(({ caregiverId, unread, messages }) => {

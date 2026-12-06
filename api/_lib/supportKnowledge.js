@@ -65,10 +65,11 @@ COMO O CUIDA+ FUNCIONA
 - Perfis: Idoso, Familiar (responsável) e Cuidador. O perfil é escolhido no cadastro.
 - Início: resumo com o próximo agendamento, cuidadores disponíveis hoje, mensagens recentes e atalhos de ajuda.
 - Agenda: escolher o dia, filtrar por cidade, tocar em um horário livre de um cuidador e confirmar. Os atendimentos marcados aparecem em "Meus agendamentos", onde também dá para cancelar.
-- Chat: conversar com os cuidadores antes ou depois de agendar. Também dá para abrir pelo botão "Conversar" no cartão do cuidador na Agenda.
-- Planos: mostra as opções de assinatura. A assinatura ainda não está disponível no site; ao tocar em "Assinar", aparece o aviso de que chega em breve.
+- Regra principal: para agendar e para usar o chat com cuidadores, é preciso ter um plano ativo. Sem plano, dá para ver os cuidadores e os horários livres na Agenda; ao tocar num horário, o site pede para escolher um plano e, depois do pagamento, volta para o mesmo horário.
+- Chat: conversar com os cuidadores com quem a pessoa já agendou, para combinar os detalhes. Não dá para conversar com um cuidador antes de agendar com ele. Depois de agendar, o botão "Conversar" aparece em "Meus agendamentos" e no cartão do cuidador.
+- Planos: mostra as opções de assinatura. Ao tocar em "Assinar", a pessoa escolhe a forma de pagamento: PIX, cartão de crédito (cobrança mensal automática), cartão de débito ou boleto. Por enquanto o pagamento é uma simulação de testes: nenhum valor é cobrado de verdade. O valor cobrado é o valor inicial do plano.
 - Suporte: perguntas frequentes, este assistente e os contatos da equipe. O assistente também aparece na página inicial pública, para quem ainda não tem conta.
-- Conta: dados pessoais (nome, e-mail, CPF, perfil), plano atual e o botão "Sair da conta".
+- Conta: dados pessoais (nome, e-mail, CPF, perfil), o plano atual (valor, forma de pagamento e próxima cobrança), os botões "Trocar de plano" e "Cancelar plano" e o botão "Sair da conta". Cancelando, os agendamentos já feitos continuam, mas novos agendamentos e o chat ficam bloqueados.
 - Cidades atendidas (região sul de Santa Catarina): ${SERVICE_CITIES.join(', ')}. Para outras cidades, a pessoa pode falar com a equipe.
 
 PLANOS

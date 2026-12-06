@@ -1,10 +1,11 @@
-import { LuLogOut, LuSparkles } from 'react-icons/lu'
+import { LuLogOut } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { Card } from '@/components/ui/Card'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import { useLogout } from '@/features/auth/hooks/useLogout'
 import { CARE_SEEKER_ROLES, getRole } from '@/features/auth/roles'
+import { MyPlanCard } from '@/features/subscription/components/MyPlanCard'
 import { maskCpf } from '@/utils/cpf'
 import { formatMonthYear } from '@/utils/date'
 import { getInitials } from '@/utils/name'
@@ -27,7 +28,7 @@ export function AccountPage() {
     <>
       <PageHeader kicker="MINHA CONTA" title="Seus dados" />
 
-      <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="mt-10 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <Card aria-labelledby="dados-pessoais" className="sm:p-8">
           <div className="flex items-center gap-4">
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#123f66] text-xl font-bold text-[#b9d9f3]">
@@ -50,7 +51,7 @@ export function AccountPage() {
             {details.map(({ label, value }) => (
               <div key={label} className="grid gap-1 py-4 sm:grid-cols-[160px_1fr] sm:gap-4">
                 <dt className="text-sm font-extrabold uppercase tracking-[0.08em] text-[#5b748b]">{label}</dt>
-                <dd className="break-words text-lg font-medium text-[#173f62]">{value}</dd>
+                <dd className="wrap-anywhere text-lg font-medium text-[#173f62]">{value}</dd>
               </div>
             ))}
           </dl>
@@ -65,22 +66,7 @@ export function AccountPage() {
         </Card>
 
         <div className="space-y-6">
-          {CARE_SEEKER_ROLES.includes(user.role) && (
-            <Card aria-labelledby="meu-plano">
-              <p className="section-kicker">MEU PLANO</p>
-              <h2 id="meu-plano" className="font-display mt-2 text-2xl font-semibold text-[#12395a]">
-                Nenhum plano ativo
-              </h2>
-              <p className="mt-2 leading-relaxed text-[#5b748b]">Conheça as opções e escolha a que combina com você.</p>
-              <Link
-                to="/planos"
-                className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#2d7bbf] px-5 font-extrabold text-white transition hover:bg-[#236596]"
-              >
-                <LuSparkles size={18} aria-hidden="true" />
-                Ver planos
-              </Link>
-            </Card>
-          )}
+          {CARE_SEEKER_ROLES.includes(user.role) && <MyPlanCard />}
 
           <button
             type="button"
