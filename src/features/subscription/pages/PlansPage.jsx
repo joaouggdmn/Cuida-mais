@@ -1,16 +1,11 @@
-import { LuCheck, LuClock, LuHeartHandshake, LuInfo, LuLifeBuoy, LuMoon, LuStethoscope, LuSun } from 'react-icons/lu'
-import { Link } from 'react-router-dom'
-import { toast } from 'sonner'
+import { LuCalendarCheck, LuCheck, LuCircleCheck, LuInfo, LuLifeBuoy } from 'react-icons/lu'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { getCaregiver } from '@/mocks/caregivers'
+import { formatRelativeDay, fromISODate } from '@/utils/date'
+import { useSubscription } from '../hooks/useSubscription'
+import { getPlanIcon } from '../planIcons'
 import { formatPlanPrice, PLAN_GROUPS, PLANS, PRICE_NOTE } from '../plans'
-
-const PLAN_ICONS = {
-  essencial: LuHeartHandshake,
-  'cuidado-diario': LuSun,
-  presenca: LuMoon,
-  integral: LuClock,
-  multidisciplinar: LuStethoscope,
-}
 
 // Classes completas (sem montar strings) para o Tailwind encontrar cada cor.
 const ACCENTS = {
@@ -45,15 +40,38 @@ const ACCENTS = {
 const PLANS_BY_ID = Object.fromEntries(PLANS.map((plan) => [plan.id, plan]))
 
 export function PlansPage() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const { plan: currentPlan, hasActivePlan } = useSubscription()
+  // Horário escolhido na agenda antes de assinar; segue até o pagamento e volta para a agenda.
+  const resumeSlot = location.state?.resumeSlot ?? null
+  const resumeCaregiver = resumeSlot && getCaregiver(resumeSlot.caregiverId)
+
   const subscribe = (plan) => {
-    toast.info(`Plano ${plan.name} em breve`, {
-      description: 'A assinatura ainda está sendo preparada. Avisaremos quando estiver disponível.',
-    })
+    navigate(`/planos/${plan.id}/assinar`, { state: resumeSlot ? { resumeSlot } : undefined })
   }
 
   return (
     <>
-      <PageHeader kicker="PLANOS DE CUIDADO" title="Escolha o seu plano" />
+      <PageHeader
+        kicker="PLANOS DE CUIDADO"
+        title={hasActivePlan ? 'Seu plano' : 'Escolha o seu plano'}
+        description={
+          hasActivePlan
+            ? `Hoje você tem o plano ${currentPlan.name}. Para trocar, escolha outro abaixo.`
+            : 'Com um plano ativo, você agenda atendimentos e conversa com os cuidadores agendados.'
+        }
+      />
+
+      {resumeCaregiver && !hasActivePlan && (
+        <p className="mt-8 flex items-start gap-3 rounded-2xl border border-[#b9d9f3] bg-[#e5f3ff] p-5 leading-relaxed text-[#245a82]">
+          <LuCalendarCheck size={20} className="mt-0.5 shrink-0 text-[#2d7bbf]" aria-hidden="true" />
+          <span>
+            Escolha um plano para confirmar seu horário com <strong className="text-[#12395a]">{resumeCaregiver.name}</strong>,{' '}
+            {formatRelativeDay(fromISODate(resumeSlot.date)).toLowerCase()} às {resumeSlot.time}.
+          </span>
+        </p>
+      )}
 
       {PLAN_GROUPS.map((group, index) => {
         const plans = group.planIds.map((id) => PLANS_BY_ID[id]).filter(Boolean)
@@ -81,7 +99,13 @@ export function PlansPage() {
             <ul className={`mt-6 grid gap-6 ${wide ? '' : 'lg:grid-cols-3'}`}>
               {plans.map((plan) => (
                 <li key={plan.id} className="flex">
-                  <PlanCard plan={plan} wide={wide} onSubscribe={subscribe} />
+                  <PlanCard
+                    plan={plan}
+                    wide={wide}
+                    current={currentPlan?.id === plan.id && hasActivePlan}
+                    switching={hasActivePlan}
+                    onSubscribe={subscribe}
+                  />
                 </li>
               ))}
             </ul>
@@ -105,11 +129,15 @@ export function PlansPage() {
   )
 }
 
-/** Card de um plano. `wide` deixa o card na horizontal: dados e botão à esquerda, benefícios em duas colunas à direita. */
-function PlanCard({ plan, wide, onSubscribe }) {
+/**
+ * Card de um plano. `wide` deixa o card na horizontal: dados e botão à esquerda, benefícios em duas colunas à direita.
+ * `current` marca o plano que a pessoa já tem; `switching` troca "Assinar" por "Trocar para".
+ */
+function PlanCard({ plan, wide, current, switching, onSubscribe }) {
   const accent = ACCENTS[plan.accent] ?? ACCENTS.sky
   const { dark } = accent
-  const Icon = PLAN_ICONS[plan.id] ?? LuHeartHandshake
+  const Icon = getPlanIcon(plan.id)
+  const buttonProps = { plan, dark, current, switching, onSubscribe }
   const price = formatPlanPrice(plan)
   const muted = dark ? 'text-[#b9d9f3]' : 'text-[#5b748b]'
 
@@ -138,6 +166,17 @@ function PlanCard({ plan, wide, onSubscribe }) {
           </div>
         </div>
 
+        {current && (
+          <span
+            className={`mt-5 inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1 text-sm font-extrabold ${
+              dark ? 'bg-white/15 text-white' : 'bg-[#dff3f0] text-[#1d6f66]'
+            }`}
+          >
+            <LuCircleCheck size={15} aria-hidden="true" />
+            Seu plano atual
+          </span>
+        )}
+
         <div className="mt-6">
           <p className={`text-sm font-bold ${muted}`}>{price.prefix}</p>
           <p className="flex flex-wrap items-baseline gap-x-1">
@@ -148,12 +187,12 @@ function PlanCard({ plan, wide, onSubscribe }) {
           </p>
         </div>
 
-        {wide && <SubscribeButton plan={plan} dark={dark} onSubscribe={onSubscribe} className="hidden md:block" />}
+        {wide && <SubscribeButton {...buttonProps} className="hidden md:block" />}
       </div>
 
       <ul
         className={`mt-6 flex-1 gap-x-8 gap-y-3 border-t pt-6 ${dark ? 'border-white/15' : ''} ${
-          wide ? 'grid content-start sm:grid-cols-2 md:mt-0 md:border-t-0 md:border-l md:pt-0 md:pl-10' : 'grid content-start'
+          wide ? 'grid content-start sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 md:mt-0 md:border-t-0 md:border-l md:pt-0 md:pl-10' : 'grid content-start'
         }`}
       >
         {plan.features.map((feature) => (
@@ -168,12 +207,24 @@ function PlanCard({ plan, wide, onSubscribe }) {
         ))}
       </ul>
 
-      <SubscribeButton plan={plan} dark={dark} onSubscribe={onSubscribe} className={wide ? 'md:hidden' : ''} />
+      <SubscribeButton {...buttonProps} className={wide ? 'md:hidden' : ''} />
     </article>
   )
 }
 
-function SubscribeButton({ plan, dark, onSubscribe, className = '' }) {
+function SubscribeButton({ plan, dark, current, switching, onSubscribe, className = '' }) {
+  if (current) {
+    return (
+      <p
+        className={`mt-8 min-h-12 rounded-full px-6 py-3 text-center font-extrabold ${
+          dark ? 'bg-white/10 text-[#d7e7f5]' : 'bg-[#f1f7fc] text-[#5b748b]'
+        } ${className}`}
+      >
+        Plano ativo
+      </p>
+    )
+  }
+
   return (
     <button
       type="button"
@@ -184,7 +235,7 @@ function SubscribeButton({ plan, dark, onSubscribe, className = '' }) {
           : 'border bg-white text-[#1f5e8d] hover:border-[#2d7bbf] hover:bg-[#e5f3ff]'
       } ${className}`}
     >
-      Assinar o {plan.name}
+      {switching ? `Trocar para o ${plan.name}` : `Assinar o ${plan.name}`}
     </button>
   )
 }

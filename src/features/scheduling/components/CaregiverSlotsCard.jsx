@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { Card } from '@/components/ui/Card'
 import { CaregiverAvatar } from '@/features/caregivers/components/CaregiverAvatar'
 
-export function CaregiverSlotsCard({ caregiver, slots, onPickSlot }) {
+/** `canChat`: mostra "Conversar" (só para quem tem plano e já agendou com o cuidador). */
+export function CaregiverSlotsCard({ caregiver, slots, canChat = false, onPickSlot }) {
   return (
     <Card as="li" className="p-5 sm:p-6">
       <div className="flex items-start gap-4">
@@ -17,14 +18,16 @@ export function CaregiverSlotsCard({ caregiver, slots, onPickSlot }) {
             ★ {caregiver.rating} <span className="font-medium text-[#5b748b]">({caregiver.reviews} avaliações)</span>
           </p>
         </div>
-        <Link
-          to={`/chat/${caregiver.id}`}
-          aria-label={`Conversar com ${caregiver.name}`}
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border bg-white px-4 text-sm font-extrabold text-[#1f5e8d] transition hover:bg-[#e5f3ff]"
-        >
-          <LuMessageCircle size={17} aria-hidden="true" />
-          <span className="hidden sm:inline">Conversar</span>
-        </Link>
+        {canChat && (
+          <Link
+            to={`/chat/${caregiver.id}`}
+            aria-label={`Conversar com ${caregiver.name}`}
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border bg-white px-4 text-sm font-extrabold text-[#1f5e8d] transition hover:bg-[#e5f3ff]"
+          >
+            <LuMessageCircle size={17} aria-hidden="true" />
+            <span className="hidden sm:inline">Conversar</span>
+          </Link>
+        )}
       </div>
 
       <p className="mt-4 leading-relaxed text-[#4d6980]">{caregiver.bio}</p>

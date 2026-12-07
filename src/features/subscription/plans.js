@@ -106,3 +106,12 @@ export function formatPlanPrice({ priceFrom, priceTo }) {
 }
 
 export const LOWEST_PRICE = Math.min(...PLANS.map(({ priceFrom }) => priceFrom))
+
+export function getPlan(planId) {
+  return PLANS.find((plan) => plan.id === planId) ?? null
+}
+
+/** Valor cobrado por mês na assinatura (por enquanto, o valor inicial do plano). */
+export function getMonthlyCharge(plan) {
+  return plan.priceFrom
+}

@@ -3,7 +3,10 @@ const dayMonthFormat = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month:
 const shortMonthFormat = new Intl.DateTimeFormat('pt-BR', { month: 'short' })
 const longDateFormat = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
 const monthYearFormat = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' })
+const monthFormat = new Intl.DateTimeFormat('pt-BR', { month: 'long' })
 const timeFormat = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' })
+const fullDateFormat = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
+const shortDateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
 
 const stripDot = (text) => text.replace('.', '')
 
@@ -60,6 +63,16 @@ export function formatMonthYear(date) {
   return monthYearFormat.format(date)
 }
 
+/** "Dezembro de 2026", "Novembro – dezembro de 2026" ou "Dezembro de 2026 – janeiro de 2027". */
+export function formatMonthRange(start, end) {
+  const sameYear = start.getFullYear() === end.getFullYear()
+  let text
+  if (sameYear && start.getMonth() === end.getMonth()) text = formatMonthYear(start)
+  else if (sameYear) text = `${monthFormat.format(start)} – ${formatMonthYear(end)}`
+  else text = `${formatMonthYear(start)} – ${formatMonthYear(end)}`
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
 /** "Hoje", "Amanhã" ou "qua, 1 de out". */
 export function formatRelativeDay(date) {
   const today = new Date()
@@ -87,4 +100,21 @@ export function isPastTime(date, time) {
   const [hours, minutes] = time.split(':').map(Number)
   const moment = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hours, minutes)
   return moment <= new Date()
+}
+
+/** "6 de dezembro de 2026" */
+export function formatFullDate(date) {
+  return fullDateFormat.format(date)
+}
+
+/** "06/12/2026" */
+export function formatShortDate(date) {
+  return shortDateFormat.format(date)
+}
+
+/** A mesma data, `amount` meses depois. */
+export function addMonths(date, amount) {
+  const next = new Date(date)
+  next.setMonth(next.getMonth() + amount)
+  return next
 }

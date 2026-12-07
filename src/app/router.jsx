@@ -7,6 +7,7 @@ import { ChatPage } from '@/features/chat/pages/ChatPage'
 import { HomePage } from '@/features/home/pages/HomePage'
 import { LandingPage } from '@/features/marketing/pages/LandingPage'
 import { AgendaPage } from '@/features/scheduling/pages/AgendaPage'
+import { CheckoutPage } from '@/features/subscription/pages/CheckoutPage'
 import { PlansPage } from '@/features/subscription/pages/PlansPage'
 import { SupportPage } from '@/features/support/pages/SupportPage'
 import { AppLayout } from '@/layouts/AppLayout'
@@ -60,6 +61,7 @@ export const router = createBrowserRouter([
                   { path: 'agenda', element: <AgendaPage /> },
                   { path: 'chat/:caregiverId?', element: <ChatPage /> },
                   { path: 'planos', element: <PlansPage /> },
+                  { path: 'planos/:planId/assinar', element: <CheckoutPage /> },
                 ],
               },
             ],
