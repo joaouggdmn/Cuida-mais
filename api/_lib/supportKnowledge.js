@@ -2,7 +2,7 @@
 // FAQ, contatos, cidades e planos vêm dos mesmos arquivos que o site usa, então a IA acompanha as mudanças.
 // O prefixo `_` na pasta impede a Vercel de expor este arquivo como rota.
 import { CITIES, FAQ_ITEMS } from '../../src/features/marketing/publicInfo.js'
-import { formatPlanPrice, PLANS, PRICE_NOTE } from '../../src/features/subscription/plans.js'
+import { formatPrice, PLANS } from '../../src/features/subscription/plans.js'
 import { SUPPORT_CONTACT, SUPPORT_FAQ } from '../../src/features/support/content.js'
 
 const SERVICE_CITIES = CITIES.filter((city) => city !== 'Outros')
@@ -28,13 +28,10 @@ export const ALLOWED_ROLES = Object.keys(ROLE_CONTEXT)
 
 const faqText = [...FAQ_ITEMS, ...SUPPORT_FAQ].map(({ question, answer }) => `P: ${question}\nR: ${answer}`).join('\n\n')
 
-const plansText = [
-  ...PLANS.map((plan) => {
-    const { prefix, value } = formatPlanPrice(plan)
-    return `- Plano ${plan.name}, ${plan.tagline.toLowerCase()} (${prefix.toLowerCase()} ${value}/mês). Inclui: ${plan.features.join('; ')}.`
-  }),
-  PRICE_NOTE,
-].join('\n')
+const plansText = PLANS.map(
+  (plan) =>
+    `- Plano ${plan.name}, ${plan.tagline.toLowerCase()} (${formatPrice(plan.price)}/mês). Inclui: ${plan.features.join('; ')}.`,
+).join('\n')
 
 const BASE_PROMPT = `Você é o Antônio, o assistente virtual de suporte do CUIDA+, uma plataforma que conecta idosos, seus familiares e cuidadores profissionais para buscar, agendar e acompanhar serviços de cuidado.
 
@@ -67,7 +64,7 @@ COMO O CUIDA+ FUNCIONA
 - Agenda: escolher o dia, filtrar por cidade, tocar em um horário livre de um cuidador e confirmar. Os atendimentos marcados aparecem em "Meus agendamentos", onde também dá para cancelar.
 - Regra principal: para agendar e para usar o chat com cuidadores, é preciso ter um plano ativo. Sem plano, dá para ver os cuidadores e os horários livres na Agenda; ao tocar num horário, o site pede para escolher um plano e, depois do pagamento, volta para o mesmo horário.
 - Chat: conversar com os cuidadores com quem a pessoa já agendou, para combinar os detalhes. Não dá para conversar com um cuidador antes de agendar com ele. Depois de agendar, o botão "Conversar" aparece em "Meus agendamentos" e no cartão do cuidador.
-- Planos: mostra as opções de assinatura. Ao tocar em "Assinar", a pessoa escolhe a forma de pagamento: PIX, cartão de crédito (cobrança mensal automática), cartão de débito ou boleto. Por enquanto o pagamento é uma simulação de testes: nenhum valor é cobrado de verdade. O valor cobrado é o valor inicial do plano.
+- Planos: mostra as opções de assinatura. Ao tocar em "Assinar", a pessoa escolhe a forma de pagamento: PIX, cartão de crédito (cobrança mensal automática), cartão de débito ou boleto. Por enquanto o pagamento é uma simulação de testes: nenhum valor é cobrado de verdade. O valor cobrado é a mensalidade do plano.
 - Suporte: perguntas frequentes, este assistente e os contatos da equipe. O assistente também aparece na página inicial pública, para quem ainda não tem conta.
 - Conta: dados pessoais (nome, e-mail, CPF, perfil), o plano atual (valor, forma de pagamento e próxima cobrança), os botões "Trocar de plano" e "Cancelar plano" e o botão "Sair da conta". Cancelando, os agendamentos já feitos continuam, mas novos agendamentos e o chat ficam bloqueados.
 - Cidades atendidas (região sul de Santa Catarina): ${SERVICE_CITIES.join(', ')}. Para outras cidades, a pessoa pode falar com a equipe.

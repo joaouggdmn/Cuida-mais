@@ -3,7 +3,7 @@ import { Card } from '@/components/ui/Card'
 import { getCaregiver } from '@/mocks/caregivers'
 import { formatRelativeDay, fromISODate } from '@/utils/date'
 import { getPlanIcon } from '../planIcons'
-import { formatPrice, getMonthlyCharge, PRICE_NOTE } from '../plans'
+import { formatPrice, getMonthlyCharge } from '../plans'
 
 export function OrderSummary({ plan, currentPlan, resumeSlot }) {
   const Icon = getPlanIcon(plan.id)
@@ -49,8 +49,6 @@ export function OrderSummary({ plan, currentPlan, resumeSlot }) {
           <dd className="font-display text-3xl font-semibold text-[#12395a]">{formatPrice(amount)}</dd>
         </div>
       </dl>
-
-      <p className="mt-4 text-sm leading-relaxed text-[#5b748b]">{PRICE_NOTE}</p>
 
       {caregiver && (
         <p className="mt-5 flex items-start gap-3 rounded-2xl bg-[#e5f3ff] p-4 text-sm leading-relaxed text-[#245a82]">

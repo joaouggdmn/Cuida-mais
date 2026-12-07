@@ -2,7 +2,7 @@ import { LuArrowRight, LuCircleCheck, LuSparkles } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { useSubscription } from '@/features/subscription/hooks/useSubscription'
 import { describePayment } from '@/features/subscription/payment/paymentMethods'
-import { formatPrice, LOWEST_PRICE, PLANS } from '@/features/subscription/plans'
+import { CHEAPEST_PLAN, formatPrice, PLANS } from '@/features/subscription/plans'
 import { formatShortDate } from '@/utils/date'
 
 const linkClassName =
@@ -41,8 +41,8 @@ export function PlansBanner() {
             Você ainda não tem um plano.
           </h2>
           <p className="mt-2 max-w-md leading-relaxed text-[#4d6980]">
-            Para agendar e conversar com os cuidadores, escolha uma das {PLANS.length} opções, a partir de{' '}
-            <strong className="text-[#12395a]">{formatPrice(LOWEST_PRICE)}/mês</strong>.
+            Para agendar e conversar com os cuidadores, escolha uma das {PLANS.length} opções. O {CHEAPEST_PLAN.name}{' '}
+            custa <strong className="text-[#12395a]">{formatPrice(CHEAPEST_PLAN.price)}/mês</strong>.
           </p>
           <Link to="/planos" className={linkClassName}>
             Conhecer os planos

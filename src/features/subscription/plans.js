@@ -1,12 +1,11 @@
 // Planos de cuidado do CUIDA+. Também alimentam o assistente virtual (api/_lib/supportKnowledge.js).
-// Sem `priceTo`, o preço é exibido como "a partir de".
+// `price` é a mensalidade do plano, em reais.
 export const PLANS = [
   {
     id: 'essencial',
     name: 'Essencial',
     tagline: 'Suporte básico',
-    priceFrom: 400,
-    priceTo: 690,
+    price: 690,
     accent: 'sky',
     features: [
       'Cadastro do idoso na plataforma',
@@ -20,7 +19,7 @@ export const PLANS = [
     id: 'cuidado-diario',
     name: 'Cuidado Diário',
     tagline: 'Assistência diurna',
-    priceFrom: 4500,
+    price: 4500,
     accent: 'amber',
     features: [
       'Profissional durante o dia',
@@ -34,7 +33,7 @@ export const PLANS = [
     id: 'presenca',
     name: 'Presença',
     tagline: 'Acompanhamento noturno',
-    priceFrom: 5500,
+    price: 5500,
     accent: 'indigo',
     features: [
       'Profissional durante o período noturno',
@@ -48,7 +47,7 @@ export const PLANS = [
     id: 'integral',
     name: 'Integral',
     tagline: 'Assistência 24 horas',
-    priceFrom: 6400,
+    price: 6400,
     accent: 'navy',
     features: [
       'Assistência durante 24 horas',
@@ -62,7 +61,7 @@ export const PLANS = [
     id: 'multidisciplinar',
     name: 'Multidisciplinar',
     tagline: 'Cuidado especializado',
-    priceFrom: 1800,
+    price: 1800,
     accent: 'teal',
     features: [
       'Acompanhamento de diferentes profissionais da saúde',
@@ -90,28 +89,20 @@ export const PLAN_GROUPS = [
   },
 ]
 
-export const PRICE_NOTE =
-  'Os valores podem variar conforme as necessidades do idoso, a quantidade de profissionais envolvidos e a carga horária contratada.'
-
 const priceFormat = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
 
 export function formatPrice(value) {
   return priceFormat.format(value)
 }
 
-/** Preço do plano dividido em prefixo ("De" / "A partir de") e valor, para exibir em destaque. */
-export function formatPlanPrice({ priceFrom, priceTo }) {
-  if (priceTo) return { prefix: 'De', value: `${formatPrice(priceFrom)} a ${formatPrice(priceTo)}` }
-  return { prefix: 'A partir de', value: formatPrice(priceFrom) }
-}
-
-export const LOWEST_PRICE = Math.min(...PLANS.map(({ priceFrom }) => priceFrom))
+/** O plano de menor mensalidade. */
+export const CHEAPEST_PLAN = PLANS.reduce((cheapest, plan) => (plan.price < cheapest.price ? plan : cheapest))
 
 export function getPlan(planId) {
   return PLANS.find((plan) => plan.id === planId) ?? null
 }
 
-/** Valor cobrado por mês na assinatura (por enquanto, o valor inicial do plano). */
+/** Valor cobrado por mês na assinatura. */
 export function getMonthlyCharge(plan) {
-  return plan.priceFrom
+  return plan.price
 }
