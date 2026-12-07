@@ -5,7 +5,7 @@ import { getCaregiver } from '@/mocks/caregivers'
 import { formatRelativeDay, fromISODate } from '@/utils/date'
 import { useSubscription } from '../hooks/useSubscription'
 import { getPlanIcon } from '../planIcons'
-import { formatPlanPrice, PLAN_GROUPS, PLANS, PRICE_NOTE } from '../plans'
+import { formatPrice, PLAN_GROUPS, PLANS, PRICE_NOTE } from '../plans'
 
 // Classes completas (sem montar strings) para o Tailwind encontrar cada cor.
 const ACCENTS = {
@@ -138,7 +138,6 @@ function PlanCard({ plan, wide, current, switching, onSubscribe }) {
   const { dark } = accent
   const Icon = getPlanIcon(plan.id)
   const buttonProps = { plan, dark, current, switching, onSubscribe }
-  const price = formatPlanPrice(plan)
   const muted = dark ? 'text-[#b9d9f3]' : 'text-[#5b748b]'
 
   return (
@@ -177,15 +176,12 @@ function PlanCard({ plan, wide, current, switching, onSubscribe }) {
           </span>
         )}
 
-        <div className="mt-6">
-          <p className={`text-sm font-bold ${muted}`}>{price.prefix}</p>
-          <p className="flex flex-wrap items-baseline gap-x-1">
-            <span className={`font-display text-4xl font-semibold tracking-[-0.04em] ${dark ? '' : 'text-[#12395a]'}`}>
-              {price.value}
-            </span>
-            <span className={`font-bold ${muted}`}>/mês</span>
-          </p>
-        </div>
+        <p className="mt-6 flex flex-wrap items-baseline gap-x-1">
+          <span className={`font-display text-4xl font-semibold tracking-[-0.04em] ${dark ? '' : 'text-[#12395a]'}`}>
+            {formatPrice(plan.price)}
+          </span>
+          <span className={`font-bold ${muted}`}>/mês</span>
+        </p>
 
         {wide && <SubscribeButton {...buttonProps} className="hidden md:block" />}
       </div>
