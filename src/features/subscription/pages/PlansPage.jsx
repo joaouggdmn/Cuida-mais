@@ -1,11 +1,11 @@
-import { LuCalendarCheck, LuCheck, LuCircleCheck, LuInfo, LuLifeBuoy } from 'react-icons/lu'
+import { LuCalendarCheck, LuCheck, LuCircleCheck, LuLifeBuoy } from 'react-icons/lu'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { getCaregiver } from '@/mocks/caregivers'
 import { formatRelativeDay, fromISODate } from '@/utils/date'
 import { useSubscription } from '../hooks/useSubscription'
 import { getPlanIcon } from '../planIcons'
-import { formatPrice, PLAN_GROUPS, PLANS, PRICE_NOTE } from '../plans'
+import { formatPrice, PLAN_GROUPS, PLANS } from '../plans'
 
 // Classes completas (sem montar strings) para o Tailwind encontrar cada cor.
 const ACCENTS = {
@@ -113,12 +113,7 @@ export function PlansPage() {
         )
       })}
 
-      <p className="mx-auto mt-10 flex max-w-2xl items-start gap-3 rounded-2xl bg-[#f1f7fc] p-4 leading-relaxed text-[#4d6980]">
-        <LuInfo size={20} className="mt-0.5 shrink-0 text-[#2d7bbf]" aria-hidden="true" />
-        {PRICE_NOTE}
-      </p>
-
-      <p className="mt-8 flex flex-wrap items-center justify-center gap-2 text-center text-[#5b748b]">
+      <p className="mt-12 flex flex-wrap items-center justify-center gap-2 text-center text-[#5b748b]">
         <LuLifeBuoy size={18} className="text-[#2d7bbf]" aria-hidden="true" />
         Ficou em dúvida sobre qual escolher?
         <Link to="/suporte" className="font-extrabold text-[#2d7bbf] underline-offset-4 hover:underline">

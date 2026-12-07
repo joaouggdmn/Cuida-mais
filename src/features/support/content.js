@@ -29,7 +29,7 @@ export const SUPPORT_FAQ = [
   {
     question: 'Preciso ter um plano para usar a plataforma?',
     answer:
-      'Para agendar atendimentos e conversar com os cuidadores, sim. Sem plano, você pode criar a conta e ver os cuidadores e os horários livres. Os planos vão do suporte básico à assistência 24 horas, e os valores variam conforme as necessidades do idoso; veja as opções na página Planos.',
+      'Para agendar atendimentos e conversar com os cuidadores, sim. Sem plano, você pode criar a conta e ver os cuidadores e os horários livres. Os planos vão do suporte básico à assistência 24 horas, cada um com a sua mensalidade; veja as opções e os valores na página Planos.',
   },
   {
     question: 'Como pago o plano?',

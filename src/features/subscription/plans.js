@@ -89,9 +89,6 @@ export const PLAN_GROUPS = [
   },
 ]
 
-export const PRICE_NOTE =
-  'Os valores podem variar conforme as necessidades do idoso, a quantidade de profissionais envolvidos e a carga horária contratada.'
-
 const priceFormat = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
 
 export function formatPrice(value) {
