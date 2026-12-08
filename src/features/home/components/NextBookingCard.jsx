@@ -9,7 +9,7 @@ const lightButton =
 const outlineButton =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-5 font-extrabold text-white transition hover:bg-white/10'
 
-/** `canChat`: mostra "Conversar" com o cuidador do próximo atendimento (só com plano ativo). */
+/** `canChat`: mostra "Conversar" com o profissional do próximo atendimento (só com plano ativo). */
 export function NextBookingCard({ bookings, canChat = false }) {
   const [next, ...others] = bookings
   const caregiver = next && getCaregiver(next.caregiverId)

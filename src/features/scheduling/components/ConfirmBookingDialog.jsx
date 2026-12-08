@@ -40,7 +40,7 @@ export function ConfirmBookingDialog({ slot, onConfirm, onClose }) {
             {formatLongDate(slot.date)}, às <strong className="font-extrabold text-[#12395a]">{slot.time}</strong>
           </p>
           <p className="mt-2 text-sm text-[#5b748b]">
-            Depois de confirmar, o chat com o cuidador é liberado para vocês combinarem os detalhes.
+            Depois de confirmar, o chat com o profissional é liberado para vocês combinarem os detalhes.
           </p>
 
           <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">

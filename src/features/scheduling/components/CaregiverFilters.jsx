@@ -1,17 +1,28 @@
 import { useId } from 'react'
 import { LuSearch, LuX } from 'react-icons/lu'
 import { inputClassName } from '@/components/ui/TextField'
-import { CAREGIVER_CITIES, CAREGIVER_PROFESSIONS } from '@/mocks/caregivers'
+import { CAREGIVER_CITIES } from '@/mocks/caregivers'
 
 const labelClassName = 'block text-sm font-extrabold text-[#245a82]'
 
-/** Busca por nome, profissão ou cidade, e os filtros de profissão e cidade da agenda. */
-export function CaregiverFilters({ query, profession, city, onQueryChange, onProfessionChange, onCityChange }) {
+/**
+ * Busca por nome, profissão ou cidade, e os filtros de profissão e cidade da agenda.
+ * `professions` = [{ id, label }]: só as profissões que a pessoa pode ver (as do plano dela).
+ */
+export function CaregiverFilters({
+  query,
+  profession,
+  city,
+  professions,
+  onQueryChange,
+  onProfessionChange,
+  onCityChange,
+}) {
   const searchId = useId()
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]">
-      <div className="sm:col-span-2 xl:col-span-1">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="col-span-2 xl:col-span-1">
         <label htmlFor={searchId} className={labelClassName}>
           Buscar
         </label>
@@ -50,9 +61,11 @@ export function CaregiverFilters({ query, profession, city, onQueryChange, onPro
           onChange={(event) => onProfessionChange(event.target.value)}
           className={`${inputClassName} mt-2`}
         >
-          <option value="">Todas as profissões</option>
-          {CAREGIVER_PROFESSIONS.map((name) => (
-            <option key={name}>{name}</option>
+          <option value="">Todas</option>
+          {professions.map(({ id, label }) => (
+            <option key={id} value={id}>
+              {label}
+            </option>
           ))}
         </select>
       </label>
@@ -60,7 +73,7 @@ export function CaregiverFilters({ query, profession, city, onQueryChange, onPro
       <label className={labelClassName}>
         Cidade
         <select value={city} onChange={(event) => onCityChange(event.target.value)} className={`${inputClassName} mt-2`}>
-          <option value="">Todas as cidades</option>
+          <option value="">Todas</option>
           {CAREGIVER_CITIES.map((name) => (
             <option key={name}>{name}</option>
           ))}

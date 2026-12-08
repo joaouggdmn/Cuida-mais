@@ -11,7 +11,7 @@ import { useChatAccess } from '../hooks/useChatAccess'
 const HEADER = {
   kicker: 'CHAT',
   title: 'Conversas',
-  description: 'Fale com os cuidadores que você agendou para combinar os detalhes do cuidado.',
+  description: 'Fale com os profissionais que você agendou para combinar os detalhes do cuidado.',
 }
 
 export function ChatPage() {
@@ -24,7 +24,7 @@ export function ChatPage() {
   if (!hasActivePlan) return <LockedChat />
 
   const conversation = conversations.find((item) => item.caregiverId === caregiverId)
-  // Cuidadores já agendados que ainda não têm conversa: aparecem na lista para começar uma.
+  // Profissionais já agendados que ainda não têm conversa: aparecem na lista para começar uma.
   const startableCaregiverIds = bookedCaregiverIds.filter(
     (id) => !conversations.some((item) => item.caregiverId === id && item.messages.length > 0),
   )
@@ -60,7 +60,7 @@ export function ChatPage() {
                 <LuMessageSquareText size={28} aria-hidden="true" />
               </span>
               <p className="font-display mt-4 text-2xl font-semibold text-[#12395a]">Escolha uma conversa</p>
-              <p className="mt-2 max-w-xs text-[#5b748b]">As mensagens com os cuidadores aparecem aqui.</p>
+              <p className="mt-2 max-w-xs text-[#5b748b]">As mensagens com os profissionais aparecem aqui.</p>
             </div>
           )}
         </div>
@@ -82,7 +82,7 @@ function LockedChat() {
           Assine um plano para conversar
         </h2>
         <p className="mt-3 max-w-md leading-relaxed text-[#5b748b]">
-          O chat com o cuidador é liberado depois do agendamento, para vocês combinarem os detalhes do cuidado.
+          O chat com o profissional é liberado depois do agendamento, para vocês combinarem os detalhes do cuidado.
         </p>
         <Link
           to="/planos"

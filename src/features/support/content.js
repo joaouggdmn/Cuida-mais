@@ -9,32 +9,32 @@ export const SUPPORT_FAQ = [
   {
     question: 'Como agendo um atendimento?',
     answer:
-      'Abra a Agenda, escolha o dia e toque em um dos horários livres do cuidador que preferir. Depois é só confirmar. Para agendar, você precisa de um plano ativo. O atendimento aparece em "Meus agendamentos" e na tela de início.',
+      'Abra a Agenda, escolha o dia e toque em um dos horários livres do profissional que preferir. Depois é só confirmar. Para agendar, você precisa de um plano ativo, e a Agenda mostra só os profissionais incluídos no seu plano. O atendimento aparece em "Meus agendamentos" e na tela de início.',
   },
   {
-    question: 'Posso conversar com o cuidador antes de agendar?',
+    question: 'Posso conversar com o profissional antes de agendar?',
     answer:
-      'O chat com o cuidador é liberado depois do agendamento, para vocês combinarem os detalhes do cuidado. Antes disso, você pode ver o perfil, a cidade, as avaliações e os horários livres de cada cuidador na Agenda.',
+      'O chat com o profissional é liberado depois do agendamento, para vocês combinarem os detalhes do cuidado. Antes disso, você pode ver o perfil, a cidade, as avaliações e os horários livres de cada profissional na Agenda.',
   },
   {
     question: 'Como cancelo um agendamento?',
     answer:
-      'Na Agenda, em "Meus agendamentos", toque em "Cancelar" no atendimento que quer desmarcar. Se possível, avise o cuidador pelo chat.',
+      'Na Agenda, em "Meus agendamentos", toque em "Cancelar" no atendimento que quer desmarcar. Se possível, avise o profissional pelo chat.',
   },
   {
-    question: 'Os cuidadores são verificados?',
+    question: 'Os profissionais são verificados?',
     answer:
       'Todos os profissionais passam por uma conversa com a equipe CUIDA+ e têm documentos e referências conferidos antes de aparecer na agenda.',
   },
   {
     question: 'Preciso ter um plano para usar a plataforma?',
     answer:
-      'Para agendar atendimentos e conversar com os cuidadores, sim. Sem plano, você pode criar a conta e ver os cuidadores e os horários livres. Os planos vão do suporte básico à assistência 24 horas, cada um com a sua mensalidade; veja as opções e os valores na página Planos.',
+      'Para agendar atendimentos e conversar com os profissionais, sim. Sem plano, você pode criar a conta e ver os profissionais e os horários livres. São 4 planos, do Essencial (suporte básico) ao Integral (assistência 24 horas); cada plano inclui os profissionais dos anteriores, e você só agenda os profissionais do seu plano. Veja as opções e os valores na página Planos.',
   },
   {
     question: 'Como pago o plano?',
     answer:
-      'Na página Planos, toque em "Assinar" e escolha PIX, cartão de crédito, cartão de débito ou boleto. O plano é liberado assim que o pagamento é aprovado. Para trocar ou cancelar, abra a página Conta.',
+      'Na página Planos, toque em "Assinar", leia e aceite os dois termos (monitoramento por imagem e áudio, e carga horária e revezamento) e escolha PIX, cartão de crédito, cartão de débito ou boleto. O plano é liberado assim que o pagamento é aprovado. Para trocar ou cancelar, abra a página Conta.',
   },
   {
     question: 'E se eu precisar de ajuda urgente?',

@@ -3,14 +3,18 @@ import { Link } from 'react-router-dom'
 import { Card } from '@/components/ui/Card'
 import { CaregiverAvatar } from '@/features/caregivers/components/CaregiverAvatar'
 import { getAvailableSlots } from '@/features/scheduling/availability'
+import { getVisibleCaregivers } from '@/features/scheduling/caregiverFilters'
+import { useSubscription } from '@/features/subscription/hooks/useSubscription'
 import { CAREGIVERS } from '@/mocks/caregivers'
 
 const MAX_CAREGIVERS = 3
 const MAX_SLOTS = 3
 
 export function AvailableTodayCard({ bookings }) {
+  const { plan, hasActivePlan } = useSubscription()
   const today = new Date()
-  const available = CAREGIVERS.map((caregiver) => ({ caregiver, slots: getAvailableSlots(caregiver, today, bookings) }))
+  const available = getVisibleCaregivers(CAREGIVERS, { hasActivePlan, plan })
+    .map((caregiver) => ({ caregiver, slots: getAvailableSlots(caregiver, today, bookings) }))
     .filter(({ slots }) => slots.length > 0)
     .slice(0, MAX_CAREGIVERS)
 

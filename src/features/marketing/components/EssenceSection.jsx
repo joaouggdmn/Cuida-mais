@@ -10,7 +10,7 @@ export function EssenceSection() {
           <div className="absolute -left-6 top-10 h-24 w-24 rounded-full bg-[#a9d2f0]" />
           <img
             src={careImage}
-            alt="Pessoa idosa caminhando e conversando com uma cuidadora em um jardim"
+            alt="Pessoa idosa caminhando e conversando com uma profissional em um jardim"
             className="relative aspect-[4/5] w-full rounded-[2.2rem] object-cover shadow-[0_20px_50px_rgba(84,73,50,0.2)]"
           />
           <div className="absolute -bottom-5 -right-4 rounded-2xl bg-[#2d7bbf] px-5 py-4 text-white shadow-xl sm:right-4">

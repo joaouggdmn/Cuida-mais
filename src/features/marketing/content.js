@@ -1,15 +1,24 @@
-import { LuHeartHandshake, LuHouse, LuSparkles } from 'react-icons/lu'
+import {
+  LuBadgeCheck,
+  LuEyeOff,
+  LuLockKeyhole,
+  LuRepeat,
+  LuScale,
+  LuShieldCheck,
+  LuShirt,
+  LuStethoscope,
+} from 'react-icons/lu'
 
 export const NAV_LINKS = [
   { label: 'Minha área', href: '#area' },
-  { label: 'Como funciona', href: '#como-funciona' },
-  { label: 'Cuidados', href: '#servicos' },
+  { label: 'Equipe', href: '#equipe' },
+  { label: 'Planos', href: '#planos' },
   { label: 'Sobre nós', href: '#sobre' },
 ]
 
 export const MOBILE_NAV_LINKS = [
-  { label: 'Como funciona', href: '#como-funciona' },
-  { label: 'Cuidados', href: '#servicos' },
+  { label: 'Equipe', href: '#equipe' },
+  { label: 'Planos', href: '#planos' },
   { label: 'Sobre nós', href: '#sobre' },
 ]
 
@@ -18,28 +27,20 @@ export { CITIES, FAQ_ITEMS } from './publicInfo'
 
 export const WEEKDAYS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
 
-export const SERVICE_CATEGORIES = [
-  {
-    icon: LuHeartHandshake,
-    title: 'Companhia que faz bem',
-    description: 'Presença, conversa e passeios para que cada dia tenha mais leveza e conexão.',
-  },
-  {
-    icon: LuHouse,
-    title: 'Apoio na rotina',
-    description: 'Ajuda prática e respeitosa para tornar a vida em casa mais confortável e segura.',
-  },
-  {
-    icon: LuSparkles,
-    title: 'Bem-estar sob medida',
-    description: 'Uma rotina pensada a partir de hábitos, preferências e do que traz alegria.',
-  },
+// Seção "Nossa equipe": destaques da equipe e do Kit de Proteção (câmera corporal).
+// O texto do Kit segue o Termo de Autorização de Uso de Imagem, Voz e Monitoramento (features/subscription/terms.js).
+export const TEAM_HIGHLIGHTS = [
+  { icon: LuStethoscope, title: 'Especialistas em saúde' },
+  { icon: LuBadgeCheck, title: 'Profissionais verificados' },
+  { icon: LuShirt, title: 'Uniforme com identificação CUIDA+' },
+  { icon: LuRepeat, title: 'Equipe sempre descansada' },
 ]
 
-export const HOW_IT_WORKS_STEPS = [
-  'Você nos conta o que importa',
-  'Conhecemos a rotina e as preferências',
-  'Criamos um cuidado possível, com afeto',
+export const PROTECTION_KIT_POINTS = [
+  { icon: LuShieldCheck, title: 'Mais segurança', description: 'Para o idoso e o profissional.' },
+  { icon: LuEyeOff, title: 'Privacidade', description: 'Não grava banho nem higiene.' },
+  { icon: LuLockKeyhole, title: 'Gravações protegidas', description: 'Acesso só com pedido formal.' },
+  { icon: LuScale, title: 'De acordo com a LGPD', description: 'Nada é divulgado.' },
 ]
 
 export const ESSENCE_VALUES = [
@@ -54,7 +55,7 @@ export const CAREGIVERS = [
   {
     id: 'maria',
     name: 'Maria Silva',
-    role: 'Cuidadora de idosos',
+    role: 'Nutricionista',
     rating: '4,9',
     reviews: 42,
     available: 'Disponível hoje',
@@ -64,7 +65,7 @@ export const CAREGIVERS = [
   {
     id: 'joao',
     name: 'João Fernandes',
-    role: 'Técnico em enfermagem',
+    role: 'Enfermeiro',
     rating: '4,8',
     reviews: 31,
     available: 'Disponível amanhã',
@@ -74,7 +75,7 @@ export const CAREGIVERS = [
   {
     id: 'ana',
     name: 'Ana Costa',
-    role: 'Especialista em geriatria',
+    role: 'Médica geriatra',
     rating: '5,0',
     reviews: 18,
     available: 'Disponível hoje',
@@ -84,7 +85,7 @@ export const CAREGIVERS = [
 ]
 
 export const INITIAL_CHAT_MESSAGES = [
-  { from: 'caregiver', text: 'Olá! Sou a Maria. Como posso ajudar vocês hoje?' },
+  { from: 'caregiver', text: 'Olá! Sou a Maria, nutricionista. Como posso ajudar vocês hoje?' },
   { from: 'family', text: 'Oi, Maria! Gostaria de confirmar o atendimento para minha mãe.' },
 ]
 

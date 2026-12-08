@@ -8,14 +8,14 @@ import { formatMessageDate } from '@/utils/date'
 const itemClassName = ({ isActive }) =>
   `flex items-center gap-3 px-4 py-4 transition sm:px-5 ${isActive ? 'bg-[#e5f3ff]' : 'hover:bg-[#f7fbff]'}`
 
-/** Conversas com mensagens e, depois delas, os cuidadores agendados com quem ainda não houve conversa. */
+/** Conversas com mensagens e, depois delas, os profissionais agendados com quem ainda não houve conversa. */
 export function ConversationList({ conversations, startableCaregiverIds = [] }) {
   const started = conversations.filter(({ messages }) => messages.length > 0)
 
   if (started.length === 0 && startableCaregiverIds.length === 0) {
     return (
       <div className="p-6 text-center text-[#5b748b]">
-        <p>Nenhuma conversa ainda. O chat com o cuidador é liberado depois do agendamento.</p>
+        <p>Nenhuma conversa ainda. O chat com o profissional é liberado depois do agendamento.</p>
         <Link
           to="/agenda"
           className="mt-3 inline-flex min-h-11 items-center gap-2 font-extrabold text-[#2d7bbf] underline-offset-4 hover:underline"

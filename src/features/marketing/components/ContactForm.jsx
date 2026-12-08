@@ -17,7 +17,7 @@ export function ContactForm() {
   const submitContact = (event) => {
     event.preventDefault()
     toast.success('Pedido de conversa enviado', {
-      description: 'Esta demonstração está pronta para ser conectada ao canal de atendimento da CUIDA+.',
+      description: 'Uma pessoa da equipe CUIDA+ vai falar com você no horário de atendimento.',
     })
     event.currentTarget.reset()
   }
@@ -102,7 +102,7 @@ export function ContactForm() {
             <LuPhone size={18} aria-hidden="true" />
           </button>
           <p className="mt-4 text-center text-xs leading-relaxed text-[#71879b]">
-            Formulário demonstrativo pronto para integração com o canal de atendimento da CUIDA+.
+            Usamos seus dados só para entrar em contato com você.
           </p>
         </form>
       </div>

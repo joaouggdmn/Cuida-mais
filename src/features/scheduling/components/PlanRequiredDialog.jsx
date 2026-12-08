@@ -1,11 +1,13 @@
 import { useId } from 'react'
 import { LuSparkles } from 'react-icons/lu'
 import { Dialog, DialogCloseButton } from '@/components/ui/Dialog'
+import { getEntryPlanFor, getProfessionLabel } from '@/features/subscription/plans'
 import { formatLongDate } from '@/utils/date'
 
 /** Aparece ao tocar num horário sem plano ativo. `slot` = { caregiver, date, time } abre; null fecha. */
 export function PlanRequiredDialog({ slot, onSeePlans, onClose }) {
   const titleId = useId()
+  const entryPlan = slot && getEntryPlanFor(slot.caregiver.profession)
 
   return (
     <Dialog open={Boolean(slot)} onClose={onClose} labelledBy={titleId}>
@@ -25,6 +27,12 @@ export function PlanRequiredDialog({ slot, onSeePlans, onClose }) {
             Para confirmar o atendimento com <strong className="text-[#12395a]">{slot.caregiver.name}</strong>,{' '}
             {formatLongDate(slot.date).toLowerCase()}, às {slot.time}, você precisa de um plano ativo.
           </p>
+          {entryPlan && (
+            <p className="mt-3 rounded-2xl bg-[#e5f3ff] p-4 leading-relaxed text-[#245a82]">
+              {getProfessionLabel(slot.caregiver.profession)} está incluso a partir do plano{' '}
+              <strong className="text-[#12395a]">{entryPlan.name}</strong>.
+            </p>
+          )}
           <p className="mt-2 text-sm text-[#5b748b]">Depois do pagamento, você volta direto para este horário.</p>
 
           <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">

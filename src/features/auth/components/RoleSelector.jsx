@@ -14,7 +14,7 @@ export function RoleSelector({ value, onChange, error, firstOptionRef }) {
           return (
             <label
               key={roleValue}
-              className={`relative flex cursor-pointer flex-col gap-3 rounded-2xl border p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#2d7bbf] has-[:focus-visible]:ring-offset-2 ${
+              className={`relative grid cursor-pointer grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 rounded-2xl border p-4 pr-10 transition sm:flex sm:flex-col sm:items-start sm:gap-3 sm:pr-4 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#2d7bbf] has-[:focus-visible]:ring-offset-2 ${
                 selected
                   ? 'border-[#123f66] bg-[#123f66] text-white shadow-md'
                   : `bg-[#f7fbff] text-[#173f62] hover:border-[#a9cae5] hover:bg-white ${error ? 'border-[#e8b4ab]' : ''}`
@@ -31,7 +31,7 @@ export function RoleSelector({ value, onChange, error, firstOptionRef }) {
                 className="sr-only"
               />
               <span
-                className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
+                className={`row-span-2 flex h-11 w-11 items-center justify-center rounded-2xl ${
                   selected ? 'bg-white/10 text-[#b9d9f3]' : 'bg-[#dff1ff] text-[#1f5e8d]'
                 }`}
               >

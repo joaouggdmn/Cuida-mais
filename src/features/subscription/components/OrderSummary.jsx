@@ -1,9 +1,9 @@
-import { LuCalendarCheck, LuRepeat, LuShieldCheck } from 'react-icons/lu'
+import { LuCalendarCheck, LuRepeat, LuShieldCheck, LuUsers } from 'react-icons/lu'
 import { Card } from '@/components/ui/Card'
 import { getCaregiver } from '@/mocks/caregivers'
 import { formatRelativeDay, fromISODate } from '@/utils/date'
 import { getPlanIcon } from '../planIcons'
-import { formatPrice, getMonthlyCharge } from '../plans'
+import { formatPrice, getMonthlyCharge, getPlanProfessionLabels } from '../plans'
 
 export function OrderSummary({ plan, currentPlan, resumeSlot }) {
   const Icon = getPlanIcon(plan.id)
@@ -49,6 +49,14 @@ export function OrderSummary({ plan, currentPlan, resumeSlot }) {
           <dd className="font-display text-3xl font-semibold text-[#12395a]">{formatPrice(amount)}</dd>
         </div>
       </dl>
+
+      <div className="mt-5">
+        <p className="flex items-center gap-2 text-sm font-extrabold text-[#173f62]">
+          <LuUsers size={17} className="text-[#2d7bbf]" aria-hidden="true" />
+          Profissionais inclusos
+        </p>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#4d6980]">{getPlanProfessionLabels(plan).join(', ')}.</p>
+      </div>
 
       {caregiver && (
         <p className="mt-5 flex items-start gap-3 rounded-2xl bg-[#e5f3ff] p-4 text-sm leading-relaxed text-[#245a82]">

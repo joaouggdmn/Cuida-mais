@@ -3,7 +3,7 @@ import { useBookings } from '@/features/scheduling/hooks/useBookings'
 import { useSubscription } from '@/features/subscription/hooks/useSubscription'
 import { canChatWithCaregiver } from '../chatAccess'
 
-/** Quem tem plano ativo conversa com os cuidadores com quem já agendou. */
+/** Quem tem plano ativo conversa com os profissionais com quem já agendou. */
 export function useChatAccess() {
   const { hasActivePlan } = useSubscription()
   const { bookings } = useBookings()

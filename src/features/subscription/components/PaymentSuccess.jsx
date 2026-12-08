@@ -21,7 +21,7 @@ export function PaymentSuccess({ plan, subscription, resumeSlot }) {
       </h1>
       <p className="mt-3 text-lg leading-relaxed text-[#5b748b]">
         O plano <strong className="text-[#12395a]">{plan.name}</strong> está ativo. Agora você já pode agendar
-        atendimentos e conversar com os cuidadores agendados.
+        atendimentos com os profissionais do seu plano e conversar com quem você agendar.
       </p>
 
       <dl className="mt-7 divide-y rounded-2xl border bg-[#f7fbff] px-5 text-left">

@@ -5,10 +5,11 @@ import { toast } from 'sonner'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { canChatWithCaregiver } from '@/features/chat/chatAccess'
 import { useSubscription } from '@/features/subscription/hooks/useSubscription'
-import { CAREGIVERS, getCaregiver } from '@/mocks/caregivers'
+import { getEntryPlanFor, planIncludesProfession } from '@/features/subscription/plans'
+import { CAREGIVERS, getCaregiver, listProfessions } from '@/mocks/caregivers'
 import { formatLongDate, formatRelativeDay, fromISODate, getNextDays, toISODate } from '@/utils/date'
 import { getAvailableSlots } from '../availability'
-import { filterCaregivers } from '../caregiverFilters'
+import { filterCaregivers, getVisibleCaregivers } from '../caregiverFilters'
 import { CaregiverFilters } from '../components/CaregiverFilters'
 import { CaregiverSlotsCard } from '../components/CaregiverSlotsCard'
 import { ConfirmBookingDialog } from '../components/ConfirmBookingDialog'
@@ -21,11 +22,15 @@ const DAYS_AHEAD = 30
 
 /**
  * Horário que a pessoa escolheu antes de assinar o plano ({ caregiverId, date: 'AAAA-MM-DD', time }).
- * Devolve o dia e o horário para reabrir a confirmação, ou `unavailable` se ele não estiver mais livre.
+ * Devolve o dia e o horário para reabrir a confirmação, `notInPlan` se o profissional não faz parte do plano
+ * assinado, ou `unavailable` se o horário não estiver mais livre.
  */
-function resolveResumeSlot(resumeSlot, { days, bookings, hasActivePlan }) {
+function resolveResumeSlot(resumeSlot, { days, bookings, hasActivePlan, plan }) {
   if (!resumeSlot || !hasActivePlan) return null
   const caregiver = getCaregiver(resumeSlot.caregiverId)
+  if (caregiver && !planIncludesProfession(plan, caregiver.profession)) {
+    return { notInPlan: { caregiver, entryPlan: getEntryPlanFor(caregiver.profession) } }
+  }
   const index = days.findIndex((day) => toISODate(day) === resumeSlot.date)
   if (!caregiver || index === -1 || !getAvailableSlots(caregiver, days[index], bookings).includes(resumeSlot.time)) {
     return { unavailable: true }
@@ -37,10 +42,12 @@ export function AgendaPage() {
   const days = useMemo(() => getNextDays(DAYS_AHEAD), [])
   const location = useLocation()
   const navigate = useNavigate()
-  const { hasActivePlan } = useSubscription()
+  const { plan, hasActivePlan } = useSubscription()
+  // Com plano, só os profissionais incluídos nele; sem plano, todos (cada um indica a partir de qual plano).
+  const visibleCaregivers = getVisibleCaregivers(CAREGIVERS, { hasActivePlan, plan })
   const { bookings, upcoming, book, cancel } = useBookings()
   const [resumed] = useState(() =>
-    resolveResumeSlot(location.state?.resumeSlot, { days, bookings, hasActivePlan }),
+    resolveResumeSlot(location.state?.resumeSlot, { days, bookings, hasActivePlan, plan }),
   )
   // Abre no dia do horário retomado ou no primeiro dia com alguém livre (à noite, por exemplo, hoje já não tem horários).
   const [dayIndex, setDayIndex] = useState(
@@ -48,7 +55,7 @@ export function AgendaPage() {
       resumed?.index ??
       Math.max(
         0,
-        days.findIndex((day) => CAREGIVERS.some((caregiver) => getAvailableSlots(caregiver, day, bookings).length > 0)),
+        days.findIndex((day) => visibleCaregivers.some((caregiver) => getAvailableSlots(caregiver, day, bookings).length > 0)),
       ),
   )
   const [query, setQuery] = useState('')
@@ -66,11 +73,18 @@ export function AgendaPage() {
     if (resumed?.unavailable) {
       toast.error('Esse horário não está mais livre', { description: 'Escolha outro horário na agenda.' })
     }
+    if (resumed?.notInPlan) {
+      const { caregiver, entryPlan } = resumed.notInPlan
+      toast.error(`${caregiver.name} não faz parte do plano ${plan.name}`, {
+        description: entryPlan ? `Esse profissional está disponível a partir do plano ${entryPlan.name}.` : undefined,
+      })
+    }
     navigate(location.pathname, { replace: true, state: null })
-  }, [location, navigate, resumed])
+  }, [location, navigate, resumed, plan])
 
   // Os contadores "N livres" dos dias também seguem a busca e os filtros.
-  const caregivers = filterCaregivers(CAREGIVERS, { query, profession, city })
+  const caregivers = filterCaregivers(visibleCaregivers, { query, profession, city })
+  const professions = listProfessions(visibleCaregivers)
   const hasFilters = Boolean(query.trim() || profession || city)
 
   const clearFilters = () => {
@@ -122,8 +136,12 @@ export function AgendaPage() {
     <>
       <PageHeader
         kicker="AGENDA"
-        title="Cuidadores disponíveis"
-        description="Escolha o dia e toque em um horário livre para agendar."
+        title="Profissionais disponíveis"
+        description={
+          hasActivePlan
+            ? `Aqui aparecem os profissionais do plano ${plan.name}. Escolha o dia e toque em um horário livre para agendar.`
+            : 'Escolha o dia e toque em um horário livre para agendar.'
+        }
       />
 
       {!hasActivePlan && (
@@ -131,8 +149,8 @@ export function AgendaPage() {
           <p className="flex items-start gap-3 leading-relaxed text-[#245a82]">
             <LuSparkles size={20} className="mt-0.5 shrink-0 text-[#2d7bbf]" aria-hidden="true" />
             <span>
-              <strong className="text-[#12395a]">Você ainda não tem um plano.</strong> Veja os cuidadores e os horários
-              à vontade; para agendar, escolha um plano.
+              <strong className="text-[#12395a]">Você ainda não tem um plano.</strong> Veja os profissionais e os
+              horários à vontade; cada um mostra a partir de qual plano pode ser agendado.
             </span>
           </p>
           <Link
@@ -149,6 +167,7 @@ export function AgendaPage() {
           query={query}
           profession={profession}
           city={city}
+          professions={professions}
           onQueryChange={setQuery}
           onProfessionChange={setProfession}
           onCityChange={setCity}
@@ -199,6 +218,7 @@ export function AgendaPage() {
                   caregiver={caregiver}
                   slots={slots}
                   canChat={canChatWithCaregiver(caregiver.id, { hasActivePlan, bookings })}
+                  entryPlan={hasActivePlan ? null : getEntryPlanFor(caregiver.profession)}
                   onPickSlot={pickSlot}
                 />
               ))}

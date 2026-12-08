@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/Card'
 import { formatFullDate, formatShortDate } from '@/utils/date'
 import { useSubscription } from '../hooks/useSubscription'
 import { describePayment } from '../payment/paymentMethods'
-import { getPlan, formatPrice } from '../plans'
+import { formatPrice, getPlan, getPlanProfessionLabels } from '../plans'
 import { CancelPlanDialog } from './CancelPlanDialog'
 
 /** Card "Meu plano" da página Conta: plano ativo com trocar e cancelar, ou convite para assinar. */
@@ -33,7 +33,7 @@ export function MyPlanCard() {
           </p>
         )}
         <p className="mt-2 leading-relaxed text-[#5b748b]">
-          Com um plano, você agenda atendimentos e conversa com os cuidadores.
+          Com um plano, você agenda atendimentos com os profissionais dele e conversa com quem agendou.
         </p>
         <Link
           to="/planos"
@@ -51,7 +51,11 @@ export function MyPlanCard() {
     { label: 'Pagamento', value: describePayment(subscription.payment) },
     { label: 'Desde', value: formatFullDate(new Date(subscription.startedAt)) },
     { label: 'Próxima cobrança', value: formatShortDate(new Date(subscription.renewsAt)) },
-  ]
+    subscription.termsAcceptance && {
+      label: 'Termos aceitos',
+      value: formatShortDate(new Date(subscription.termsAcceptance.acceptedAt)),
+    },
+  ].filter(Boolean)
 
   return (
     <Card aria-labelledby="meu-plano">
@@ -72,6 +76,9 @@ export function MyPlanCard() {
           </div>
         ))}
       </dl>
+
+      <p className="mt-4 text-sm font-extrabold text-[#173f62]">Profissionais para agendar</p>
+      <p className="mt-1 text-sm leading-relaxed text-[#4d6980]">{getPlanProfessionLabels(plan).join(', ')}.</p>
 
       <Link
         to="/planos"

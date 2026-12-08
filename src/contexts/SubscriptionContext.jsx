@@ -15,8 +15,8 @@ export function SubscriptionProvider({ children }) {
   const [subscription, setSubscription] = useState(() => loadSubscription(user.id))
 
   const subscribe = useCallback(
-    (plan, payment) => {
-      const next = activateSubscription(user.id, plan, payment)
+    (plan, payment, termsAcceptance) => {
+      const next = activateSubscription(user.id, plan, payment, termsAcceptance)
       setSubscription(next)
       return next
     },

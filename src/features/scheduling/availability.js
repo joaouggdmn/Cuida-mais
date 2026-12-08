@@ -1,6 +1,6 @@
 import { isPastTime, toISODate } from '@/utils/date'
 
-/** Horários livres do cuidador no dia: os da semana, menos os já agendados e os que já passaram. */
+/** Horários livres do profissional no dia: os da semana, menos os já agendados e os que já passaram. */
 export function getAvailableSlots(caregiver, date, bookings) {
   const isoDate = toISODate(date)
   const taken = new Set(

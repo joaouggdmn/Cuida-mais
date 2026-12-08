@@ -116,7 +116,7 @@ Enquanto a API não está pronta, cadastro e login guardam os dados no `localSto
 | `/suporte` | só logado | Perguntas frequentes, telefone e WhatsApp |
 | `/conta` | só logado | Dados da conta e botão de sair |
 
-A área logada usa o `AppLayout`: barra lateral fixa no desktop e barra inferior no celular. Cuidadores, conversas e horários são **mockados** (`src/mocks/caregivers.js`, `features/chat/autoReplies.js`). A assinatura fica em `cuida:subscription:<id do usuário>` e o pagamento é simulado em `features/subscription/payment/` (só a bandeira e os 4 últimos dígitos do cartão são guardados). O bloqueio por plano é só no front: a API vai precisar validar a mesma regra.
+A área logada usa o `AppLayout`: barra lateral fixa no desktop e barra inferior no celular. Profissionais, conversas e horários são **mockados** (`src/mocks/caregivers.js`, `features/chat/autoReplies.js`). Os planos (`features/subscription/plans.js`) são cumulativos e definem quais profissões o idoso pode agendar na Agenda. A assinatura fica em `cuida:subscription:<id do usuário>` e o pagamento é simulado em `features/subscription/payment/` (só a bandeira e os 4 últimos dígitos do cartão são guardados). O bloqueio por plano é só no front: a API vai precisar validar a mesma regra.
 
 Toda a lógica de autenticação fica isolada em `features/auth` (serviço em `services/authStorage.js`, estado global em `contexts/AuthContext.jsx`, acesso pelo hook `useAuth`), para facilitar a troca pela API. O hash no navegador serve apenas para não deixar senhas legíveis no `localStorage`; a segurança de verdade virá com o back-end.
 

@@ -32,7 +32,7 @@ export function LoginPage() {
       footer={
         <>
           Ainda não tem conta?{' '}
-          <Link to="/cadastro" className="font-extrabold text-[#2d7bbf] underline-offset-4 hover:underline">
+          <Link to="/cadastro" className="inline-flex min-h-11 items-center font-extrabold text-[#2d7bbf] underline-offset-4 hover:underline">
             Criar conta
           </Link>
         </>

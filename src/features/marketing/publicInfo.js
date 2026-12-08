@@ -24,6 +24,11 @@ export const FAQ_ITEMS = [
       'Sim. A CUIDA+ foi imaginada para levar acolhimento até onde a vida acontece: em casa, com respeito à autonomia, aos horários e às histórias de cada pessoa.',
   },
   {
+    question: 'Como funciona a câmera do Kit de Proteção?',
+    answer:
+      'Em todos os planos, o profissional atende com uma câmera corporal presa ao uniforme, que grava imagem e áudio só durante o atendimento, para proteger o idoso e o profissional. A gravação é suspensa em momentos íntimos, como banho e higiene. Os arquivos ficam em ambiente seguro, de acordo com a LGPD, e só são acessados com pedido formal do responsável, em caso de ocorrência, auditoria ou ordem judicial. Nada é divulgado. A autorização é dada no termo de monitoramento, aceito ao assinar o plano.',
+  },
+  {
     question: 'A família acompanha o que está acontecendo?',
     answer:
       'A comunicação é simples e próxima. Combinamos junto à família a melhor forma de manter todos informados sobre a rotina e os próximos passos.',

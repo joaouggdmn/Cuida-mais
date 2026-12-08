@@ -27,7 +27,7 @@ export function CaregiverChat() {
               <LuMessageCircle size={22} aria-hidden="true" />
             </span>
             <div>
-              <p className="section-kicker">CHAT COM O CUIDADOR</p>
+              <p className="section-kicker text-[#b9d9f3]">CHAT COM O PROFISSIONAL</p>
               <h3 className="font-display mt-2 text-2xl font-semibold">Converse depois de agendar.</h3>
             </div>
           </div>
@@ -64,7 +64,7 @@ export function CaregiverChat() {
               id="chat-message"
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
-              placeholder="Escreva uma mensagem..."
+              placeholder="Escreva aqui..."
               className="min-w-0 flex-1 rounded-full border bg-[#f7fbff] px-4 py-2.5 outline-none focus:ring-2 focus:ring-[#b9d9f3]"
             />
             <button

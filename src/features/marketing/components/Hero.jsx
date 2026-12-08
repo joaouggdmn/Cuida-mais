@@ -1,5 +1,5 @@
 import { LuArrowRight, LuChevronDown, LuHeartHandshake, LuShieldCheck } from 'react-icons/lu'
-import heroImage from '@/assets/images/cuida-mais-hero.jpg'
+import heroImage from '@/assets/images/profissional-idosa.png'
 
 export function Hero() {
   return (
@@ -29,10 +29,10 @@ export function Hero() {
               <LuArrowRight size={19} aria-hidden="true" />
             </a>
             <a
-              href="#como-funciona"
+              href="#planos"
               className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border bg-[#ffffff] px-7 text-base font-extrabold text-[#1f5e8d] transition"
             >
-              Conheça nosso jeito
+              Ver os planos
               <LuChevronDown size={18} aria-hidden="true" />
             </a>
           </div>
@@ -45,17 +45,25 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[660px] motion-safe:animate-fade-up [animation-delay:110ms]">
-          <div className="absolute -right-12 -top-8 h-44 w-44 rounded-full border-[18px] opacity-70" />
-          <div className="absolute -bottom-10 -left-10 h-36 w-36 rounded-full bg-[#2d7bbf] opacity-85" />
-          <div className="relative overflow-hidden rounded-[2.2rem] border-[10px] shadow-[0_24px_70px_rgba(42,73,57,0.24)] sm:rounded-[3.2rem]">
+        <div className="relative mx-auto w-full max-w-[580px] motion-safe:animate-fade-up [animation-delay:110ms]">
+          <div className="absolute -right-6 top-4 h-40 w-40 rounded-full border-[18px] opacity-70 sm:-right-10" />
+          <div className="absolute -left-6 top-24 h-20 w-20 rounded-full bg-[#2d7bbf] opacity-85" />
+          {/* Arco azul atrás da foto recortada; a base reta do arco encontra o corte da foto. */}
+          <div className="relative px-4 pt-10 sm:px-8">
+            <div
+              className="absolute inset-x-0 bottom-0 top-24 rounded-t-[999px] bg-gradient-to-b from-[#cfe6fa] to-[#9fcbee] shadow-[0_24px_70px_rgba(18,57,90,0.18)]"
+              aria-hidden="true"
+            />
             <img
               src={heroImage}
-              alt="Mulher idosa sorrindo em uma conversa acolhedora com sua filha em casa"
-              className="aspect-[16/11] h-full w-full object-cover"
+              alt="Profissional da CUIDA+, de uniforme, abraçando uma senhora sorridente"
+              width={751}
+              height={805}
+              className="relative mx-auto block h-auto w-full"
             />
           </div>
-          <div className="absolute -bottom-6 left-5 max-w-[255px] rounded-2xl bg-[#ffffff] p-4 shadow-[0_16px_32px_rgba(39,59,46,0.18)] sm:-left-8 sm:p-5">
+          {/* No celular o cartão fica logo abaixo da foto, para não cobrir as pessoas. */}
+          <div className="relative z-10 mx-4 -mt-3 max-w-[255px] rounded-2xl bg-[#ffffff] p-4 shadow-[0_16px_32px_rgba(39,59,46,0.18)] sm:absolute sm:-bottom-6 sm:-left-8 sm:mx-0 sm:mt-0 sm:p-5">
             <p className="font-display text-2xl font-semibold tracking-tight text-[#173f62]">Mais presença.</p>
             <p className="mt-1 text-sm font-medium leading-snug text-[#5b748b]">
               Mais momentos que ficam na memória.

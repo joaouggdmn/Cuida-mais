@@ -1,10 +1,13 @@
-import { LuMessageCircle } from 'react-icons/lu'
+import { LuMessageCircle, LuSparkles } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { Card } from '@/components/ui/Card'
 import { CaregiverAvatar } from '@/features/caregivers/components/CaregiverAvatar'
 
-/** `canChat`: mostra "Conversar" (só para quem tem plano e já agendou com o cuidador). */
-export function CaregiverSlotsCard({ caregiver, slots, canChat = false, onPickSlot }) {
+/**
+ * `canChat`: mostra "Conversar" (só para quem tem plano e já agendou com o profissional).
+ * `entryPlan`: para quem ainda não tem plano, o plano mais barato que inclui este profissional.
+ */
+export function CaregiverSlotsCard({ caregiver, slots, canChat = false, entryPlan = null, onPickSlot }) {
   return (
     <Card as="li" className="p-5 sm:p-6">
       <div className="flex items-start gap-4">
@@ -17,6 +20,11 @@ export function CaregiverSlotsCard({ caregiver, slots, canChat = false, onPickSl
           <p className="mt-1 text-sm font-bold text-[#1f5e8d]">
             ★ {caregiver.rating} <span className="font-medium text-[#5b748b]">({caregiver.reviews} avaliações)</span>
           </p>
+          {entryPlan && (
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#e5f3ff] px-3 py-1 text-sm font-extrabold text-[#1f5e8d]">
+              <LuSparkles size={14} aria-hidden="true" />A partir do plano {entryPlan.name}
+            </p>
+          )}
         </div>
         {canChat && (
           <Link

@@ -20,7 +20,8 @@ import { RoleRoute } from '@/routes/RoleRoute'
 function RootLayout() {
   return (
     <>
-      <ScrollRestoration />
+      {/* Cada página lembra a própria posição (voltar/avançar); ao abrir outra página, começa do topo. */}
+      <ScrollRestoration getKey={(location) => location.pathname} />
       <Outlet />
     </>
   )

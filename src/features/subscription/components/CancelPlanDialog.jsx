@@ -24,7 +24,7 @@ export function CancelPlanDialog({ open, plan, onConfirm, onClose }) {
       </h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-[#4d6980]">
         <li>Você não poderá fazer novos agendamentos.</li>
-        <li>O chat com os cuidadores fica bloqueado.</li>
+        <li>O chat com os profissionais fica bloqueado.</li>
         <li>Os atendimentos já agendados continuam marcados.</li>
       </ul>
       <p className="mt-3 text-sm text-[#5b748b]">Você pode assinar de novo quando quiser.</p>

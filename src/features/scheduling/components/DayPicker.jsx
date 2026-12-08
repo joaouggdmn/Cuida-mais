@@ -18,7 +18,7 @@ function getPerPage(track, step) {
   return Math.max(1, Math.floor((inner + gap) / step + 0.01))
 }
 
-/** Carrossel com os próximos dias (7 por vez no desktop); embaixo de cada um, quantos cuidadores estão livres. */
+/** Carrossel com os próximos dias (7 por vez no desktop); embaixo de cada um, quantos profissionais estão livres. */
 export function DayPicker({ days, selectedIndex, onSelect, freeCountByDay }) {
   const today = new Date()
   const trackRef = useRef(null)

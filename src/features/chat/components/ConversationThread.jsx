@@ -6,7 +6,7 @@ import { formatMessageDate, formatTime } from '@/utils/date'
 import { getFirstName } from '@/utils/name'
 import { useChat } from '../hooks/useChat'
 
-/** `canChat`: só dá para escrever para cuidadores com quem a pessoa já agendou (e com plano ativo). */
+/** `canChat`: só dá para escrever para profissionais com quem a pessoa já agendou (e com plano ativo). */
 export function ConversationThread({ caregiver, conversation, canChat = true }) {
   const { sendMessage, markAsRead } = useChat()
   const [draft, setDraft] = useState('')

@@ -11,7 +11,7 @@ export function MobileTopBar() {
     <header className="sticky top-0 z-20 border-b bg-white/95 backdrop-blur lg:hidden">
       <div className="flex h-16 items-center px-4 sm:px-6">
         <Link to="/inicio" className="group flex items-center gap-2.5" aria-label="CUIDA+, início">
-          <Logo />
+          <Logo className="h-10" />
         </Link>
       </div>
     </header>

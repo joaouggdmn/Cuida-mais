@@ -3,16 +3,16 @@ import { ContactForm } from '../components/ContactForm'
 import { EssenceSection } from '../components/EssenceSection'
 import { Faq } from '../components/Faq'
 import { Hero } from '../components/Hero'
-import { HowItWorks } from '../components/HowItWorks'
-import { ServiceCategories } from '../components/ServiceCategories'
+import { PlansSection } from '../components/PlansSection'
+import { TeamSection } from '../components/TeamSection'
 
 export function LandingPage() {
   return (
     <>
       <Hero />
       <CareAreaSection />
-      <ServiceCategories />
-      <HowItWorks />
+      <TeamSection />
+      <PlansSection />
       <EssenceSection />
       <Faq />
       <ContactForm />

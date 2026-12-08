@@ -25,7 +25,7 @@ export function FamilyBookingPanel() {
     const caregiver = CAREGIVERS.find(({ id }) => id === caregiverId)
     setLoginPrompt({
       title: 'Entre para solicitar o atendimento',
-      description: `Para agendar com ${caregiver?.name ?? 'o cuidador'} no dia ${day} de outubro, em ${city}, entre na sua conta ou crie uma. Leva só um minuto.`,
+      description: `Para agendar com ${caregiver?.name ?? 'o profissional'} no dia ${day} de outubro, em ${city}, entre na sua conta ou crie uma. Leva só um minuto.`,
     })
   }
 

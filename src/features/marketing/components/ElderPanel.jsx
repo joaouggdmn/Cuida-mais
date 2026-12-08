@@ -6,7 +6,7 @@ import { useAuth } from '@/features/auth/hooks/useAuth'
 import { LoginPromptDialog } from './LoginPromptDialog'
 
 const OPEN_CHAT_PROMPT = {
-  title: 'Entre para conversar com a cuidadora',
+  title: 'Entre para conversar com a nutricionista',
   description:
     'Para falar com a Maria Silva sobre o seu atendimento de hoje, entre na sua conta ou crie uma. Assim a conversa fica guardada com segurança.',
 }
@@ -55,7 +55,7 @@ export function ElderPanel({ onSeeCaregivers }) {
               <span className="block text-xs font-bold uppercase tracking-[0.08em] text-[#5b748b]">
                 Próximo cuidado
               </span>
-              <span className="mt-1 block">Ver cuidadores</span>
+              <span className="mt-1 block">Ver profissionais</span>
             </span>
             <LuCalendarDays size={20} aria-hidden="true" />
           </button>

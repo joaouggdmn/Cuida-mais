@@ -41,8 +41,9 @@ export function PlansBanner() {
             Você ainda não tem um plano.
           </h2>
           <p className="mt-2 max-w-md leading-relaxed text-[#4d6980]">
-            Para agendar e conversar com os cuidadores, escolha uma das {PLANS.length} opções. O {CHEAPEST_PLAN.name}{' '}
-            custa <strong className="text-[#12395a]">{formatPrice(CHEAPEST_PLAN.price)}/mês</strong>.
+            Para agendar e conversar com os profissionais, escolha uma das {PLANS.length} opções. O {CHEAPEST_PLAN.name}{' '}
+            custa <strong className="text-[#12395a]">{formatPrice(CHEAPEST_PLAN.price)}/mês</strong> e já inclui
+            nutricionista e fisioterapeuta.
           </p>
           <Link to="/planos" className={linkClassName}>
             Conhecer os planos

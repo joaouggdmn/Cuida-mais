@@ -28,7 +28,7 @@ export function AccountPage() {
     <>
       <PageHeader kicker="MINHA CONTA" title="Seus dados" />
 
-      <div className="mt-10 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="mt-10 grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <Card aria-labelledby="dados-pessoais" className="sm:p-8">
           <div className="flex items-center gap-4">
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#123f66] text-xl font-bold text-[#b9d9f3]">
