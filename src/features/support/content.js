@@ -1,6 +1,6 @@
-// PROVISÓRIO: números e horários fictícios, trocar pelos canais reais de atendimento.
+// Telefone real; também aparece no rodapé da landing. PROVISÓRIO: WhatsApp e horários fictícios, trocar pelos reais.
 export const SUPPORT_CONTACT = {
-  phone: { label: '(48) 3000-0000', href: 'tel:+554830000000' },
+  phone: { label: '(48) 3436-3436', href: 'tel:+554834363436' },
   whatsapp: { label: '(48) 99999-0000', href: 'https://wa.me/5548999990000' },
   hours: 'Segunda a sexta, das 8h às 18h · Sábado, das 8h às 12h',
 }

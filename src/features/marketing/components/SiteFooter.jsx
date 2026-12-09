@@ -1,4 +1,5 @@
 import { Logo } from '@/components/ui/Logo'
+import { SUPPORT_CONTACT } from '@/features/support/content'
 
 export function SiteFooter() {
   return (
@@ -10,7 +11,7 @@ export function SiteFooter() {
         <p className="flex flex-col gap-1 text-sm font-medium sm:block">
           <span>Cuidado e carinho na palma da sua mão.</span>
           <span className="hidden sm:inline"> · </span>
-          <span className="whitespace-nowrap">+55 (48) 3436-3436</span>
+          <span className="whitespace-nowrap">{SUPPORT_CONTACT.phone.label}</span>
           <span className="hidden sm:inline"> · </span>
           <span>@cuidamais_oficial</span>
         </p>

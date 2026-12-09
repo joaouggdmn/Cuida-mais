@@ -70,7 +70,7 @@ Os profissionais são funcionários do Cuida+, não autônomos: não existe cada
 ### 👨‍👩‍👧 Familiar / Responsável
 
 - Escolhe a cidade de atendimento e consulta a agenda em formato de calendário.
-- Vê a **vitrine de profissionais**: nome, especialidade, nota por estrelas e disponibilidade.
+- Vê os **profissionais disponíveis** da equipe: nome, especialidade, nota por estrelas e disponibilidade.
 - Solicita o atendimento ao cuidador escolhido e acompanha a rotina do idoso.
 
 ## Fluxo principal

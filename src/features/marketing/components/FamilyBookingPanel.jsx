@@ -105,7 +105,7 @@ export function FamilyBookingPanel() {
       <div className="rounded-[1.6rem] border bg-[#f7fbff] p-6">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="section-kicker">VITRINE DE PROFISSIONAIS</p>
+            <p className="section-kicker">PROFISSIONAIS DISPONÍVEIS</p>
             <h3 className="font-display mt-2 text-2xl font-semibold text-[#12395a]">Quem você prefere?</h3>
           </div>
           <span className="shrink-0 text-sm font-bold text-[#5b748b]">{CAREGIVERS.length} opções</span>
