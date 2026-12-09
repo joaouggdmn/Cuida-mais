@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useAuth } from '@/features/auth/hooks/useAuth'
-import { fromISODate, isPastTime } from '@/utils/date'
 import { cancelBooking, createBooking, listBookings } from '../services/bookingStorage'
+import { hasVisitEnded } from '../visit'
 
 const byDateTime = (a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`)
 
@@ -23,11 +23,8 @@ export function useBookings() {
     setBookings((current) => current.filter((booking) => booking.id !== bookingId))
   }, [])
 
-  // Atendimentos que ainda vão acontecer, do mais próximo para o mais distante.
-  const upcoming = useMemo(
-    () => bookings.filter((booking) => !isPastTime(fromISODate(booking.date), booking.time)).sort(byDateTime),
-    [bookings],
-  )
+  // Atendimentos que ainda vão acontecer ou estão acontecendo agora, do mais próximo para o mais distante.
+  const upcoming = useMemo(() => bookings.filter((booking) => !hasVisitEnded(booking)).sort(byDateTime), [bookings])
 
   return { bookings, upcoming, book, cancel }
 }

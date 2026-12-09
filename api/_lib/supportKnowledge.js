@@ -50,7 +50,14 @@ const plansText = PLANS.map((plan, index) =>
   ].join('\n'),
 ).join('\n')
 
-const protectionKitText = `Todos os planos incluem o ${PROTECTION_KIT.title}: ${PROTECTION_KIT.description} As gravações não são vistas ao vivo pela família; só são acessadas com pedido formal do responsável (ocorrência, auditoria ou ordem judicial). A gravação é suspensa em momentos íntimos (banho, higiene).`
+const protectionKitText = [
+  `Todos os planos incluem o ${PROTECTION_KIT.title}: ${PROTECTION_KIT.description}`,
+  'ACOMPANHAMENTO AO VIVO: 15 minutos antes de cada visita, a câmera do profissional liga e a transmissão fica ao vivo até o fim da visita (cada visita dura 1 hora). Nesse período, o Início mostra o cartão "Acompanhamento ao vivo ligado", com os botões "Assistir agora" e "Enviar para alguém de confiança"; na Agenda, em "Meus agendamentos", aparecem "Assistir" e "Enviar link".',
+  'O botão de enviar abre opções para mandar o link pelo WhatsApp, compartilhar ou copiar. Quem recebe o link não precisa de conta: vê a imagem, ouve o som (tocando em "Ativar som") e acompanha a localização da visita. O link só funciona da abertura até o fim da visita; antes, mostra a hora em que começa, e depois, que a visita terminou.',
+  'Oriente a mandar o link só para pessoas de confiança. É proibido gravar a tela ou divulgar a transmissão. A transmissão pausa em momentos íntimos (banho, higiene) e volta sozinha.',
+  'As gravações ficam guardadas em ambiente seguro e só são acessadas com pedido formal do responsável (ocorrência, auditoria ou ordem judicial).',
+  'Por enquanto, o acompanhamento ao vivo é uma simulação de testes: a imagem, o som e a localização são de demonstração. No Início, o botão "Ver uma visita de demonstração" mostra como funciona.',
+].join('\n')
 
 const planNotesText = `${PLAN_NOTES.partnership.title}: ${PLAN_NOTES.partnership.text}`
 
@@ -82,11 +89,11 @@ Para quem tem conta, os botões de telefone e WhatsApp ficam na página Suporte.
 COMO O CUIDA+ FUNCIONA
 - Perfis: Idoso, Familiar (responsável) e Cuidador (para os profissionais). O perfil é escolhido no cadastro.
 - Equipe: todos os profissionais são especializados, verificados (documentos e referências conferidos) e usam o uniforme oficial azul-marinho com o logo CUIDA+ e a câmera corporal do Kit de Proteção.
-- Início: resumo com o próximo agendamento, profissionais disponíveis hoje, mensagens recentes e atalhos de ajuda.
-- Agenda: escolher o dia, filtrar por profissão e cidade, tocar em um horário livre de um profissional e confirmar. Os atendimentos marcados aparecem em "Meus agendamentos", onde também dá para cancelar.
+- Início: resumo com o próximo agendamento, profissionais disponíveis hoje, mensagens recentes e atalhos de ajuda. Durante uma visita, mostra também o acompanhamento ao vivo (veja KIT DE PROTEÇÃO abaixo).
+- Agenda: escolher o dia, filtrar por profissão e cidade, tocar em um horário livre de um profissional e confirmar. Os atendimentos marcados aparecem em "Meus agendamentos", onde também dá para cancelar antes de a visita começar.
 - Regra principal: para agendar e para usar o chat com os profissionais, é preciso ter um plano ativo, e só dá para agendar os profissionais incluídos no plano assinado (a Agenda mostra só esses). Os planos são cumulativos: cada um inclui os profissionais dos anteriores. Sem plano, dá para ver todos os profissionais e os horários livres na Agenda, cada um com o aviso "A partir do plano X"; ao tocar num horário, o site pede para escolher um plano e, depois do pagamento, volta para o mesmo horário.
 - Chat: conversar com os profissionais com quem a pessoa já agendou, para combinar os detalhes. Não dá para conversar com um profissional antes de agendar com ele. Depois de agendar, o botão "Conversar" aparece em "Meus agendamentos" e no cartão do profissional.
-- Planos: mostra as opções de assinatura. Ao tocar em "Assinar", a pessoa primeiro lê e aceita dois termos obrigatórios (o Termo de Autorização de Uso de Imagem, Voz e Monitoramento, sobre a câmera corporal do Kit de Proteção Cuida+ usada pelo profissional durante o atendimento, e o Termo de Ciência de Carga Horária e Revezamento de Profissionais, sobre o limite legal de jornada e a troca obrigatória de profissional nos descansos). Sem aceitar os dois, o pagamento não aparece. Depois, escolhe a forma de pagamento: PIX, cartão de crédito (cobrança mensal automática), cartão de débito ou boleto. Por enquanto o pagamento é uma simulação de testes: nenhum valor é cobrado de verdade. O valor cobrado é a mensalidade do plano, um valor fixo por mês.
+- Planos: mostra as opções de assinatura. Ao tocar em "Assinar", a pessoa primeiro lê e aceita dois termos obrigatórios (o Termo de Autorização de Uso de Imagem, Voz e Monitoramento, sobre a câmera corporal do Kit de Proteção Cuida+ usada pelo profissional durante o atendimento e a transmissão ao vivo para pessoas de confiança, e o Termo de Ciência de Carga Horária e Revezamento de Profissionais, sobre o limite legal de jornada e a troca obrigatória de profissional nos descansos). Sem aceitar os dois, o pagamento não aparece. Depois, escolhe a forma de pagamento: PIX, cartão de crédito (cobrança mensal automática), cartão de débito ou boleto. Por enquanto o pagamento é uma simulação de testes: nenhum valor é cobrado de verdade. O valor cobrado é a mensalidade do plano, um valor fixo por mês.
 - Suporte: perguntas frequentes, este assistente e os contatos da equipe. O assistente também aparece na página inicial pública, para quem ainda não tem conta.
 - Conta: dados pessoais (nome, e-mail, CPF, perfil), o plano atual (valor, forma de pagamento e próxima cobrança), os botões "Trocar de plano" e "Cancelar plano" e o botão "Sair da conta". Cancelando, os agendamentos já feitos continuam, mas novos agendamentos e o chat ficam bloqueados.
 - Cidades atendidas (região sul de Santa Catarina): ${SERVICE_CITIES.join(', ')}. Para outras cidades, a pessoa pode falar com a equipe.
@@ -94,6 +101,7 @@ COMO O CUIDA+ FUNCIONA
 PLANOS
 ${plansText}
 
+KIT DE PROTEÇÃO
 ${protectionKitText}
 
 INFORMAÇÕES IMPORTANTES SOBRE OS PLANOS

@@ -1,9 +1,9 @@
 import {
   LuBadgeCheck,
+  LuCirclePlay,
   LuEyeOff,
   LuLockKeyhole,
   LuRepeat,
-  LuScale,
   LuShieldCheck,
   LuShirt,
   LuStethoscope,
@@ -38,9 +38,9 @@ export const TEAM_HIGHLIGHTS = [
 
 export const PROTECTION_KIT_POINTS = [
   { icon: LuShieldCheck, title: 'Mais segurança', description: 'Para o idoso e o profissional.' },
+  { icon: LuCirclePlay, title: 'Acompanhe ao vivo', description: 'Link para quem você confia.' },
   { icon: LuEyeOff, title: 'Privacidade', description: 'Não grava banho nem higiene.' },
-  { icon: LuLockKeyhole, title: 'Gravações protegidas', description: 'Acesso só com pedido formal.' },
-  { icon: LuScale, title: 'De acordo com a LGPD', description: 'Nada é divulgado.' },
+  { icon: LuLockKeyhole, title: 'Protegido pela LGPD', description: 'Gravações só com pedido formal.' },
 ]
 
 export const ESSENCE_VALUES = [

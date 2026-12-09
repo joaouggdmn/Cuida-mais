@@ -6,8 +6,8 @@ import { formatPrice } from '../plans'
 import { confirmBoletoPayment, createBoleto } from '../payment/simulatePayment'
 import { usePaymentRunner } from '../payment/usePaymentRunner'
 import { primaryButton } from './buttonStyles'
-import { CopyButton } from './CopyButton'
-import { SimulationNote } from './SimulationNote'
+import { CopyButton } from '@/components/ui/CopyButton'
+import { SimulationNote } from '@/components/ui/SimulationNote'
 
 /** Código de barras só decorativo, desenhado a partir dos dígitos da linha. */
 function FakeBarcode({ line }) {

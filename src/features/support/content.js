@@ -19,7 +19,12 @@ export const SUPPORT_FAQ = [
   {
     question: 'Como cancelo um agendamento?',
     answer:
-      'Na Agenda, em "Meus agendamentos", toque em "Cancelar" no atendimento que quer desmarcar. Se possível, avise o profissional pelo chat.',
+      'Na Agenda, em "Meus agendamentos", toque em "Cancelar" no atendimento que quer desmarcar. Dá para cancelar até a câmera ligar, 15 minutos antes da visita. Se possível, avise o profissional pelo chat.',
+  },
+  {
+    question: 'Como acompanho a visita ao vivo?',
+    answer:
+      '15 minutos antes da visita, a câmera do profissional liga e o Início mostra o cartão "Acompanhamento ao vivo ligado". Toque em "Assistir agora" para ver, ou em "Enviar para alguém de confiança" para mandar o link pelo WhatsApp. Quem recebe não precisa de conta e acompanha imagem, som e localização até o fim da visita; depois o link para de funcionar. Mande só para quem você confia.',
   },
   {
     question: 'Os profissionais são verificados?',
@@ -34,7 +39,7 @@ export const SUPPORT_FAQ = [
   {
     question: 'Como pago o plano?',
     answer:
-      'Na página Planos, toque em "Assinar", leia e aceite os dois termos (monitoramento por imagem e áudio, e carga horária e revezamento) e escolha PIX, cartão de crédito, cartão de débito ou boleto. O plano é liberado assim que o pagamento é aprovado. Para trocar ou cancelar, abra a página Conta.',
+      'Na página Planos, toque em "Assinar", leia e aceite os dois termos (monitoramento por imagem, áudio e localização, com transmissão ao vivo, e carga horária e revezamento) e escolha PIX, cartão de crédito, cartão de débito ou boleto. O plano é liberado assim que o pagamento é aprovado. Para trocar ou cancelar, abra a página Conta.',
   },
   {
     question: 'E se eu precisar de ajuda urgente?',

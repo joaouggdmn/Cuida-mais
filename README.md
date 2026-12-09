@@ -20,6 +20,7 @@ Parte das telas e da linguagem foi inspirada em um protótipo de referência fei
 - [Fluxo principal](#fluxo-principal)
 - [Landing pública](#landing-pública-institucional)
 - [Autenticação e rotas](#autenticação-e-rotas-fase-local)
+- [Acompanhamento ao vivo](#acompanhamento-ao-vivo-simulação)
 - [Stack tecnológica](#stack-tecnológica)
 - [Persistência de dados](#persistência-de-dados-localstorage)
 - [Design e acessibilidade](#design-e-acessibilidade)
@@ -51,6 +52,7 @@ A plataforma tem três pontas:
 | Agenda: ver cuidadores livres, agendar e cancelar | ✅ Feita (dados simulados) |
 | Chat com o cuidador | ✅ Feita (liberado após o agendamento, resposta automática) |
 | Planos de assinatura | ✅ Assinatura com pagamento **simulado** (PIX, cartão, boleto); valores provisórios |
+| Acompanhamento ao vivo da visita (vídeo, áudio e localização) | ✅ Feita (**simulada**: vídeo de demonstração e localização aproximada) |
 | Área do cuidador (agenda, aceitar/recusar solicitações) | 🟡 Área provisória |
 | Pedir ajuda rápida (SOS) | ⏳ Planejada |
 | API REST em Spring Boot + PostgreSQL | ⏳ Próxima etapa |
@@ -115,10 +117,27 @@ Enquanto a API não está pronta, cadastro e login guardam os dados no `localSto
 | `/planos/:planId/assinar` | idoso e familiar | Checkout com pagamento simulado (PIX, crédito, débito, boleto) |
 | `/suporte` | só logado | Perguntas frequentes, telefone e WhatsApp |
 | `/conta` | só logado | Dados da conta e botão de sair |
+| `/acompanhar/:token` | **público** | Transmissão ao vivo da visita, para quem recebeu o link |
 
 A área logada usa o `AppLayout`: barra lateral fixa no desktop e barra inferior no celular. Profissionais, conversas e horários são **mockados** (`src/mocks/caregivers.js`, `features/chat/autoReplies.js`). Os planos (`features/subscription/plans.js`) são cumulativos e definem quais profissões o idoso pode agendar na Agenda. A assinatura fica em `cuida:subscription:<id do usuário>` e o pagamento é simulado em `features/subscription/payment/` (só a bandeira e os 4 últimos dígitos do cartão são guardados). O bloqueio por plano é só no front: a API vai precisar validar a mesma regra.
 
 Toda a lógica de autenticação fica isolada em `features/auth` (serviço em `services/authStorage.js`, estado global em `contexts/AuthContext.jsx`, acesso pelo hook `useAuth`), para facilitar a troca pela API. O hash no navegador serve apenas para não deixar senhas legíveis no `localStorage`; a segurança de verdade virá com o back-end.
+
+## Acompanhamento ao vivo (simulação)
+
+Todos os planos incluem o Kit de Proteção (câmera corporal no uniforme). **15 minutos antes de cada visita**, a "câmera liga":
+
+- No **Início**, aparece o cartão *Acompanhamento ao vivo ligado*, com **Assistir agora** e **Enviar para alguém de confiança** (WhatsApp, compartilhar ou copiar o link). Na Agenda, o agendamento ganha o selo *Ao vivo*.
+- O link abre a página pública `/acompanhar/:token`, que **não precisa de login**: vídeo com selo *AO VIVO* e relógio, botão de som, mapa (OpenStreetMap, sem chave de API) e contatos de emergência. Antes da janela, mostra a contagem regressiva; depois do fim da visita (1 h), que a transmissão foi encerrada.
+- O token leva só o profissional, a data, o horário e parte do id do agendamento, sem dados pessoais do idoso. Como a página calcula tudo pelo token e pelo relógio, ela funciona no celular de quem recebeu o link.
+- Dos 35 aos 42 minutos da visita, a transmissão entra numa **pausa de privacidade** simulada (banho, higiene), como diz o termo de monitoramento.
+- No Início, **Ver uma visita de demonstração** abre uma visita que começa na hora, para testar sem esperar um agendamento.
+
+O vídeo de demonstração fica em `public/demo/visita-ao-vivo.mp4` (MP4 H.264, 720p, 30–60 s, com som, até ~8 MB). Sem o arquivo, o player mostra uma imagem ilustrativa. As regras (janela de 15 min, pausa de privacidade, caminho do vídeo) ficam em `src/features/monitoring/config.js` e a duração da visita em `src/features/scheduling/visit.js`.
+
+**Limites da simulação:** sem back-end, não dá para revogar um link já enviado nem pausar a transmissão a partir de outro aparelho. Na versão real, a câmera envia imagem, áudio e GPS para um servidor de mídia, e a API abre a sala da visita, emite acessos temporários, encerra a sala e registra quem assistiu.
+
+`vercel.json` redireciona as rotas do app para o `index.html`, para que links como `/acompanhar/...` abram direto na Vercel.
 
 ## Stack tecnológica
 
@@ -165,6 +184,7 @@ Cuida-mais/
 │   │   ├── auth/                  # cadastro, login, perfis (roles.js, validation.js)
 │   │   ├── home/                  # HomePage (/inicio)
 │   │   ├── scheduling/            # AgendaPage, horários livres, confirmação, meus agendamentos
+│   │   ├── monitoring/            # acompanhamento ao vivo da visita (link, player, mapa)
 │   │   ├── chat/                  # lista de conversas e conversa aberta
 │   │   ├── subscription/          # planos, checkout e pagamento simulado
 │   │   ├── support/               # perguntas frequentes e contatos
@@ -202,6 +222,7 @@ Cuida-mais/
 - [ ] Autenticação real (JWT) no back-end.
 - [ ] Área do cuidador: disponibilidade e solicitações.
 - [ ] Chat em tempo real.
+- [ ] Transmissão ao vivo real: câmera corporal → servidor de mídia (ex.: LiveKit) → quem tem o link, com gravação, link revogável e registro de quem assistiu, controlados pela API.
 - [ ] Fluxo de emergência/SOS.
 - [ ] Avaliação de cuidadores após o atendimento.
 - [ ] Notificações (agendamento, solicitação aceita ou recusada).

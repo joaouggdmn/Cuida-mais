@@ -3,9 +3,9 @@ import { LuLoaderCircle, LuQrCode } from 'react-icons/lu'
 import { confirmPixPayment, createPixCharge, PIX_AUTO_APPROVE_MS } from '../payment/simulatePayment'
 import { usePaymentRunner } from '../payment/usePaymentRunner'
 import { primaryButton, secondaryButton } from './buttonStyles'
-import { CopyButton } from './CopyButton'
+import { CopyButton } from '@/components/ui/CopyButton'
 import { FakeQrCode } from './FakeQrCode'
-import { SimulationNote } from './SimulationNote'
+import { SimulationNote } from '@/components/ui/SimulationNote'
 
 const formatCountdown = (ms) => {
   const totalSeconds = Math.ceil(ms / 1000)

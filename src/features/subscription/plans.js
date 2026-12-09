@@ -174,7 +174,8 @@ export const PLANS = [
 /** Incluso em todos os planos: câmera corporal no uniforme (ver o termo de monitoramento em terms.js). */
 export const PROTECTION_KIT = {
   title: 'Kit de Proteção CUIDA+',
-  description: 'Atendimento monitorado por câmera corporal no uniforme do profissional, para a segurança de todos.',
+  description:
+    'Atendimento monitorado por câmera corporal no uniforme do profissional, com acompanhamento ao vivo para quem você confia, para a segurança de todos.',
 }
 
 export const PLAN_NOTES = {

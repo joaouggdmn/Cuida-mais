@@ -1,8 +1,9 @@
-import { LuArrowRight, LuCalendarPlus, LuMessageCircle } from 'react-icons/lu'
+import { LuArrowRight, LuCalendarPlus, LuMessageCircle, LuVideo } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { CaregiverAvatar } from '@/features/caregivers/components/CaregiverAvatar'
+import { getLiveWindow } from '@/features/monitoring/session'
 import { getCaregiver } from '@/mocks/caregivers'
-import { formatRelativeDay, fromISODate } from '@/utils/date'
+import { formatRelativeDay, formatTime, fromISODate } from '@/utils/date'
 
 const lightButton =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 font-extrabold text-[#123f66] transition hover:bg-[#e5f3ff]'
@@ -32,6 +33,13 @@ export function NextBookingCard({ bookings, canChat = false }) {
               <p className="truncate text-sm text-[#d7e7f5]">{caregiver.role}</p>
             </div>
           </div>
+          <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-[#d7e7f5]">
+            <LuVideo size={17} className="mt-0.5 shrink-0 text-[#b9d9f3]" aria-hidden="true" />
+            <span>
+              O acompanhamento ao vivo abre às {formatTime(getLiveWindow(next).opensAt)}, com um link para você mandar a
+              alguém de confiança.
+            </span>
+          </p>
           {others.length > 0 && (
             <p className="mt-4 text-sm text-[#d7e7f5]">
               + {others.length} {others.length === 1 ? 'outro atendimento marcado' : 'outros atendimentos marcados'}

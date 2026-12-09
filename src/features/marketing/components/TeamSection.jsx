@@ -73,7 +73,8 @@ export function TeamSection() {
               Atendimento monitorado por câmera.
             </h3>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#d7e7f5] sm:text-xl">
-              Câmera corporal no uniforme, ligada só durante o atendimento.
+              Câmera corporal no uniforme, ligada só durante o atendimento e com transmissão ao vivo para quem você
+              confia.
             </p>
 
             <ul className="relative mt-9 grid gap-4 sm:grid-cols-2">

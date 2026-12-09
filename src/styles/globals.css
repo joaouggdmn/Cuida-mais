@@ -5,6 +5,29 @@
   --font-display: "Fraunces", Georgia, serif;
 
   --animate-fade-up: fade-up 0.62s cubic-bezier(0.23, 1, 0.32, 1) both;
+  /* Barras de volume do player ao vivo. */
+  --animate-equalizer: equalizer 0.9s ease-in-out infinite;
+  /* Movimento lento da imagem de reserva do player, quando o vídeo de demonstração não carrega. */
+  --animate-slow-pan: slow-pan 26s ease-in-out infinite alternate;
+
+  @keyframes equalizer {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes slow-pan {
+    from {
+      transform: scale(1.06) translate(-1.5%, -1%);
+    }
+    to {
+      transform: scale(1.16) translate(1.5%, 1%);
+    }
+  }
 
   @keyframes fade-up {
     from {

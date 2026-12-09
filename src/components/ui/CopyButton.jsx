@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { LuCheck, LuCopy } from 'react-icons/lu'
 import { toast } from 'sonner'
 
-export function CopyButton({ text, label = 'Copiar código' }) {
+export function CopyButton({ text, label = 'Copiar código', className = '' }) {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export function CopyButton({ text, label = 'Copiar código' }) {
       await navigator.clipboard.writeText(text)
       setCopied(true)
     } catch {
-      toast.error('Não foi possível copiar', { description: 'Selecione o código e copie manualmente.' })
+      toast.error('Não foi possível copiar', { description: 'Selecione o texto e copie manualmente.' })
     }
   }
 
@@ -24,7 +24,7 @@ export function CopyButton({ text, label = 'Copiar código' }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-white px-4 text-sm font-extrabold text-[#1f5e8d] transition hover:bg-[#e5f3ff]"
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border bg-white px-4 text-sm font-extrabold text-[#1f5e8d] transition hover:bg-[#e5f3ff] ${className}`}
     >
       {copied ? <LuCheck size={16} aria-hidden="true" /> : <LuCopy size={16} aria-hidden="true" />}
       <span aria-live="polite">{copied ? 'Copiado' : label}</span>

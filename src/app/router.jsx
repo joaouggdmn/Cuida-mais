@@ -6,6 +6,7 @@ import { CARE_SEEKER_ROLES } from '@/features/auth/roles'
 import { ChatPage } from '@/features/chat/pages/ChatPage'
 import { HomePage } from '@/features/home/pages/HomePage'
 import { LandingPage } from '@/features/marketing/pages/LandingPage'
+import { LiveViewPage } from '@/features/monitoring/pages/LiveViewPage'
 import { AgendaPage } from '@/features/scheduling/pages/AgendaPage'
 import { CheckoutPage } from '@/features/subscription/pages/CheckoutPage'
 import { PlansPage } from '@/features/subscription/pages/PlansPage'
@@ -35,6 +36,8 @@ export const router = createBrowserRouter([
         element: <MarketingLayout />,
         children: [{ index: true, element: <LandingPage /> }],
       },
+      // Pública: quem recebe o link de acompanhamento ao vivo não precisa de conta.
+      { path: 'acompanhar/:token', element: <LiveViewPage /> },
       {
         element: <GuestRoute />,
         children: [

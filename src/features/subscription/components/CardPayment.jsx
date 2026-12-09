@@ -6,7 +6,7 @@ import { detectBrand, formatCardNumber, formatExpiry, onlyDigits, validateCard }
 import { chargeCard, DECLINED_CVV, PaymentDeclinedError, TEST_CARD } from '../payment/simulatePayment'
 import { usePaymentRunner } from '../payment/usePaymentRunner'
 import { primaryButton } from './buttonStyles'
-import { SimulationNote } from './SimulationNote'
+import { SimulationNote } from '@/components/ui/SimulationNote'
 
 const EMPTY = { number: '', name: '', expiry: '', cvv: '' }
 

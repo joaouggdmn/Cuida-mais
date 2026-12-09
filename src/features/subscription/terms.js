@@ -1,6 +1,6 @@
 // Termos que a pessoa precisa aceitar para assinar um plano (na tela de assinatura, antes do pagamento).
 // Ao mudar o texto de um termo, troque TERMS_VERSION: a assinatura guarda a versão aceita.
-export const TERMS_VERSION = '2026-12-07.2'
+export const TERMS_VERSION = '2026-12-08.1'
 
 export const SUBSCRIPTION_TERMS = [
   {
@@ -8,7 +8,7 @@ export const SUBSCRIPTION_TERMS = [
     title: 'Termo de Autorização de Uso de Imagem, Voz e Monitoramento',
     heading: 'Termo de ciência e autorização de monitoramento por imagem e áudio',
     intro:
-      'Pelo presente termo, o(a) Contratante/Responsável Legal (e o(a) beneficiário(a) do atendimento, quando aplicável) declara estar ciente e autoriza a captação e o armazenamento temporário de imagens e áudio realizados por meio do Kit de Proteção Cuida+ (câmera corporal acoplada ao uniforme do profissional) exclusivamente durante o período de prestação dos serviços contratados.',
+      'Pelo presente termo, o(a) Contratante/Responsável Legal (e o(a) beneficiário(a) do atendimento, quando aplicável) declara estar ciente e autoriza a captação, a transmissão ao vivo e o armazenamento temporário de imagens, áudio e localização realizados por meio do Kit de Proteção Cuida+ (câmera corporal acoplada ao uniforme do profissional) exclusivamente durante o período de prestação dos serviços contratados.',
     clauses: [
       {
         title: 'Finalidade e Base Legal',
@@ -16,7 +16,11 @@ export const SUBSCRIPTION_TERMS = [
       },
       {
         title: 'Limites de Privacidade',
-        text: 'Em respeito à intimidade e à dignidade humana, a gravação é terminantemente suspensa ou vedada em ambientes íntimos (como banheiros ou momentos de higiene pessoal), sendo proibida qualquer divulgação pública, comercial ou compartilhamento com terceiros não autorizados.',
+        text: 'Em respeito à intimidade e à dignidade humana, a gravação e a transmissão são terminantemente suspensas ou vedadas em ambientes íntimos (como banheiros ou momentos de higiene pessoal), sendo proibida qualquer divulgação pública, comercial ou compartilhamento com terceiros não autorizados.',
+      },
+      {
+        title: 'Transmissão ao Vivo',
+        text: 'A partir de 15 (quinze) minutos antes do horário agendado e até o término do atendimento, a imagem, o áudio e a localização captados pelo Kit de Proteção podem ser acompanhados ao vivo pelo Contratante e pelas pessoas de confiança a quem o(a) beneficiário(a) ou o Responsável Legal enviar o link de acompanhamento. O link é pessoal, temporário e perde a validade ao fim do atendimento. O acesso é somente para visualização, sendo vedado a quem assiste gravar, fotografar, reproduzir ou divulgar a transmissão, sob pena de responsabilização nos termos da lei. O envio do link a terceiros é de responsabilidade de quem o compartilha.',
       },
       {
         title: 'Guarda e Acesso aos Registros',
@@ -24,7 +28,7 @@ export const SUBSCRIPTION_TERMS = [
       },
     ],
     consent:
-      'Li, compreendi e autorizo o monitoramento por imagem e áudio para fins exclusivos de segurança e proteção do idoso.',
+      'Li, compreendi e autorizo o monitoramento por imagem, áudio e localização, inclusive a transmissão ao vivo para as pessoas de confiança que eu escolher, para fins exclusivos de segurança e proteção do idoso.',
   },
   {
     id: 'carga-horaria',
