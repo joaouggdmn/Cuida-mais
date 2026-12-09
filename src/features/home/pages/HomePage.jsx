@@ -10,21 +10,14 @@ import { useSubscription } from '@/features/subscription/hooks/useSubscription'
 import { formatLongDate } from '@/utils/date'
 import { getFirstName } from '@/utils/name'
 import { AvailableTodayCard } from '../components/AvailableTodayCard'
-import { CaregiverHome } from '../components/CaregiverHome'
 import { NextBookingCard } from '../components/NextBookingCard'
 import { PlansBanner } from '../components/PlansBanner'
 import { RecentMessagesCard } from '../components/RecentMessagesCard'
 import { SupportCard } from '../components/SupportCard'
 import { HOME_GREETING } from '../content'
 
-export function HomePage() {
-  const { user } = useAuth()
-  if (user.role === 'caregiver') return <CaregiverHome />
-  return <CareSeekerHome />
-}
-
 /** Início do idoso e do familiar: resumo da agenda, do chat, dos planos e do suporte. */
-function CareSeekerHome() {
+export function HomePage() {
   const { user } = useAuth()
   const { bookings, upcoming } = useBookings()
   const { hasActivePlan } = useSubscription()

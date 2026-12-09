@@ -1,8 +1,11 @@
 import { getCollection, getItem, removeItem, setCollection, setItem } from '@/lib/storage/storage'
 import { onlyDigits } from '@/utils/cpf'
+import { getRole } from '../roles'
 
 const USERS = 'users'
 const SESSION = 'session'
+// Contas antigas com um perfil que não existe mais (o antigo "cuidador") entram como familiar.
+const FALLBACK_ROLE = 'family'
 
 async function hashPassword(password) {
   const bytes = new TextEncoder().encode(password)
@@ -11,7 +14,7 @@ async function hashPassword(password) {
 }
 
 function toPublicUser({ passwordHash: _passwordHash, ...user }) {
-  return user
+  return { ...user, role: getRole(user.role) ? user.role : FALLBACK_ROLE }
 }
 
 function normalizeEmail(email) {

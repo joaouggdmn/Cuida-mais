@@ -8,7 +8,7 @@ export function RoleSelector({ value, onChange, error, firstOptionRef }) {
   return (
     <fieldset aria-describedby={error ? errorId : undefined}>
       <legend className="text-sm font-extrabold text-[#245a82]">Como você vai usar a CUIDA+?</legend>
-      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {ROLES.map(({ value: roleValue, label, description, icon: Icon }, index) => {
           const selected = value === roleValue
           return (

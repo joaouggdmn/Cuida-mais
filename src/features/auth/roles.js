@@ -1,5 +1,6 @@
-import { LuHeartHandshake, LuUserRound, LuUsers } from 'react-icons/lu'
+import { LuUserRound, LuUsers } from 'react-icons/lu'
 
+// Só quem procura cuidado se cadastra. Os profissionais são funcionários do CUIDA+ e não criam conta pelo site.
 export const ROLES = [
   {
     value: 'elder',
@@ -14,13 +15,6 @@ export const ROLES = [
     label: 'Sou familiar',
     description: 'Quero encontrar e acompanhar o cuidado de quem eu amo.',
     icon: LuUsers,
-  },
-  {
-    value: 'caregiver',
-    name: 'Cuidador',
-    label: 'Sou cuidador',
-    description: 'Quero oferecer meu trabalho e receber solicitações.',
-    icon: LuHeartHandshake,
   },
 ]
 

@@ -2,7 +2,7 @@
 
 **Cuidado e carinho na palma da sua mão.**
 
-Cuida+ é uma plataforma que conecta **idosos**, seus **familiares/responsáveis** e **cuidadores profissionais**, facilitando a busca, o agendamento e o acompanhamento de serviços de cuidado.
+Cuida+ é uma empresa de cuidado com **equipe própria** de profissionais de saúde (médicos, enfermeiros, fisioterapeutas, nutricionistas, psicólogos e outros) que atende **idosos** e seus **familiares/responsáveis**. Pelo site, eles agendam e acompanham os atendimentos.
 
 🔗 **Demo:** [cuida-mais-wheat.vercel.app](https://cuida-mais-wheat.vercel.app)
 
@@ -36,24 +36,24 @@ Parte das telas e da linguagem foi inspirada em um protótipo de referência fei
 
 Cada pessoa vive a maturidade de um jeito. O Cuida+ existe para aproximar quem precisa de cuidado de quem pode oferecer esse cuidado com qualificação, segurança e afeto, respeitando a autonomia do idoso e a tranquilidade da família.
 
-A plataforma tem três pontas:
+O site tem dois perfis de conta:
 
 - **Idoso** — pode ser independente e usar o app diretamente, escolhendo como quer ser apoiado.
-- **Familiar/Responsável** — acompanha de perto, escolhe e agenda cuidadores para quem ama.
-- **Cuidador** — profissional (cuidador de idosos, técnico de enfermagem, especialista em geriatria etc.) que oferece disponibilidade e presta o serviço.
+- **Familiar/Responsável** — acompanha de perto, escolhe e agenda profissionais para quem ama.
+
+Os profissionais são funcionários do Cuida+, não autônomos: não existe cadastro de profissional pelo site.
 
 ## Situação atual
 
 | Funcionalidade | Situação |
 | --- | --- |
 | Landing institucional (hero, categorias, como funciona, FAQ, contato) | ✅ Feita |
-| Cadastro e login com três perfis (dados locais) | ✅ Feita |
+| Cadastro e login com dois perfis (dados locais) | ✅ Feita |
 | Rotas protegidas por tipo de usuário | ✅ Feita |
 | Agenda: ver cuidadores livres, agendar e cancelar | ✅ Feita (dados simulados) |
 | Chat com o cuidador | ✅ Feita (liberado após o agendamento, resposta automática) |
 | Planos de assinatura | ✅ Assinatura com pagamento **simulado** (PIX, cartão, boleto); valores provisórios |
 | Acompanhamento ao vivo da visita (vídeo, áudio e localização) | ✅ Feita (**simulada**: vídeo de demonstração e localização aproximada) |
-| Área do cuidador (agenda, aceitar/recusar solicitações) | 🟡 Área provisória |
 | Pedir ajuda rápida (SOS) | ⏳ Planejada |
 | API REST em Spring Boot + PostgreSQL | ⏳ Próxima etapa |
 
@@ -73,15 +73,10 @@ A plataforma tem três pontas:
 - Vê a **vitrine de profissionais**: nome, especialidade, nota por estrelas e disponibilidade.
 - Solicita o atendimento ao cuidador escolhido e acompanha a rotina do idoso.
 
-### 🩺 Cuidador
-
-- Perfil público na vitrine de profissionais.
-- *(Planejado)* definir disponibilidade, receber solicitações e aceitar ou recusar atendimentos.
-
 ## Fluxo principal
 
-1. O usuário faz login ou se cadastra, informando o tipo de perfil.
-2. Idoso ou familiar acessa a área logada.
+1. O usuário faz login ou se cadastra, informando se é idoso ou familiar.
+2. Acessa a área logada.
 3. Escolhe a cidade e a data do atendimento.
 4. Vê os cuidadores disponíveis, com avaliação e horários.
 5. Agenda o atendimento; ele aparece em "Meus agendamentos".
@@ -190,7 +185,6 @@ Cuida-mais/
 │   │   ├── support/               # perguntas frequentes e contatos
 │   │   ├── account/               # dados da conta, sair
 │   │   ├── caregivers/            # CaregiverAvatar (futuro: perfil e avaliações)
-│   │   ├── caregiver-agenda/      # (futuro) solicitações, aceitar/recusar, disponibilidade
 │   │   └── emergency/             # (futuro) "Pedir ajuda rápida" (SOS)
 │   ├── contexts/                  # AuthContext, ChatContext, SubscriptionContext
 │   ├── hooks/                     # hooks globais reutilizáveis
@@ -212,7 +206,7 @@ Cuida-mais/
 **Concluído**
 
 - [x] Landing institucional
-- [x] Cadastro e login locais com três perfis e rotas protegidas
+- [x] Cadastro e login locais com perfis e rotas protegidas
 - [x] Agenda, chat simulado e tela de planos
 - [x] Publicação do front-end na Vercel
 
@@ -220,7 +214,6 @@ Cuida-mais/
 
 - [ ] Criar a API em Spring Boot + PostgreSQL e substituir o `localStorage` por ela.
 - [ ] Autenticação real (JWT) no back-end.
-- [ ] Área do cuidador: disponibilidade e solicitações.
 - [ ] Chat em tempo real.
 - [ ] Transmissão ao vivo real: câmera corporal → servidor de mídia (ex.: LiveKit) → quem tem o link, com gravação, link revogável e registro de quem assistiu, controlados pela API.
 - [ ] Fluxo de emergência/SOS.
