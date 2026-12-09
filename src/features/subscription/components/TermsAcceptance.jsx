@@ -31,13 +31,14 @@ export function TermsAcceptance({ accepted, onToggle }) {
         Para continuar a assinatura, é preciso aceitar os dois termos abaixo.
       </p>
 
-      <ol className="mt-6 space-y-5">
+      {/* No celular cada termo não ganha um cartão próprio dentro do cartão da etapa: sobra mais largura para o texto. */}
+      <ol className="mt-6 space-y-8 sm:space-y-5">
         {SUBSCRIPTION_TERMS.map((term, index) => {
           const headingId = `termo-${term.id}`
           const checked = Boolean(accepted[term.id])
           return (
-            <li key={term.id} className="rounded-2xl border bg-[#fbfdff]">
-              <div className="flex items-start gap-3 p-5 pb-3">
+            <li key={term.id} className="sm:rounded-2xl sm:border sm:bg-[#fbfdff]">
+              <div className="flex items-start gap-3 pb-3 sm:p-5 sm:pb-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e5f3ff] text-[#1f5e8d]">
                   <LuFileText size={20} aria-hidden="true" />
                 </span>
@@ -50,7 +51,7 @@ export function TermsAcceptance({ accepted, onToggle }) {
                 tabIndex={0}
                 role="region"
                 aria-labelledby={headingId}
-                className="mx-5 max-h-64 overflow-y-auto rounded-xl border bg-white p-4 text-[0.95rem] leading-relaxed text-[#34566f] focus-visible:outline-2 focus-visible:outline-[#2d7bbf]"
+                className="max-h-64 overflow-y-auto sm:mx-5 rounded-xl border bg-white p-4 text-[0.95rem] leading-relaxed text-[#34566f] focus-visible:outline-2 focus-visible:outline-[#2d7bbf]"
               >
                 <p className="text-xs font-extrabold uppercase tracking-[0.1em] text-[#5b748b]">{term.heading}</p>
                 <p className="mt-3">{term.intro}</p>
@@ -67,7 +68,7 @@ export function TermsAcceptance({ accepted, onToggle }) {
               </div>
 
               <label
-                className={`m-5 mt-4 flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#2d7bbf] ${
+                className={`mt-4 flex cursor-pointer sm:m-5 sm:mt-4 items-start gap-3 rounded-xl border p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#2d7bbf] ${
                   checked ? 'border-[#2a9d8f] bg-[#f0faf8]' : 'bg-white hover:border-[#a9cae5]'
                 }`}
               >

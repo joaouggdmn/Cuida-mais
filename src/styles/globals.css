@@ -71,6 +71,13 @@
     scroll-behavior: smooth;
   }
 
+  /* Na área logada, abaixo de lg, a barra inferior é fixa: os avisos (toasts) sobem para não cobri-la. */
+  @media (width < 64rem) {
+    html:has([data-bottom-nav]) {
+      --toast-offset-bottom: calc(4rem + 1px + env(safe-area-inset-bottom) + 0.75rem);
+    }
+  }
+
   body {
     background: #ffffff;
     color: #18324a;
